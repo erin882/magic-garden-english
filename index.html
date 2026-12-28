@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>魔法花园英语乐园 · 人教PEP三年级上册</title>
+  <style>
+    :root {
+      --bg-cream: #FAF6EE;
+      --bg-meadow: #EEF6EA;
+      --card-bg: #FFFFFF;
+      --ink-dark: #223429;
+      --ink-muted: #5C7264;
+      --leaf: #3A8D5C;
+      --leaf-dark: #286B43;
+      --leaf-soft: #E3F4E8;
+      --lavender: #7C66C7;
+      --lavender-dark: #5D48A8;
+      --lavender-soft: #EFEBFD;
+      --gold: #F0B43C;
+      --gold-dark: #B97D0C;
+      --gold-soft: #FFF6DD;
+      --coral: #E86B63;
+      --coral-dark: #C44C45;
+      --coral-soft: #FDECEB;
+      --sky: #45A1D6;
+      --sky-dark: #2B7FB0;
+      --sky-soft: #E5F4FC;
+      --border-soft: #E2EAE0;
+      --shadow-card: 0 8px 24px rgba(45, 78, 56, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --font-main: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --font-en: "Comic Sans MS", "Chalkboard SE", "Nunito", "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-main);
+      color: var(--ink-dark);
+      background: radial-gradient(circle at 12% 10%, #FFF7DC 0%, transparent 32%),
+                  radial-gradient(circle at 88% 15%, #EFE9FF 0%, transparent 34%),
+                  radial-gradient(circle at 80% 88%, #DFF3E4 0%, transparent 40%),
+                  linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-meadow) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .magic-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .sparkle-dot {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+      20% { opacity: 0.5; }
+      80% { opacity: 0.4; }
+      100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 14px 52px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(135deg, #6CC48A, #3A8D5C);
+      display: grid; place-items: center; font-size: 22px;
+      box-shadow: 0 4px 10px rgba(58, 141, 92, 0.25);
+    }
+    .brand-title { font-size: 17px; font-weight: 800; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+
+    .stats-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      border: 1.5px solid transparent;
+    }
+    .stat-pill.blooms { background: var(--leaf-soft); color: var(--leaf-dark); border-color: #C3E7CE; }
+    .stat-pill.streak { background: var(--coral-soft); color: var(--coral-dark); border-color: #F4C4C0; }
+    .stat-pill.stars { background: var(--gold-soft); color: var(--gold-dark); border-color: #F6DFA2; }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 12px;
+      border: 1.5px solid var(--border-soft); background: #fff; font-size: 17px;
+      cursor: pointer; display: grid; place-items: center;
+    }
+
+    /* 4-Tab Nav */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .nav-tab {
+      border: 2px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 16px;
+      padding: 10px 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+      box-shadow: 0 3px 0 #DCE6DA;
+      white-space: nowrap;
+    }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #49A36D, #358354);
+      color: #FFFFFF;
+      border-color: #2B6D45;
+      box-shadow: 0 4px 0 #235B39;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none; border-radius: 15px; padding: 11px 20px;
+      font-size: 15.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      font-family: var(--font-main);
+    }
+    .btn:active { transform: translateY(3px); }
+    .btn-primary { background: linear-gradient(180deg, #4FB074, #3A8D5C); color: #fff; box-shadow: 0 4px 0 var(--leaf-dark); }
+    .btn-primary:active { box-shadow: 0 1px 0 var(--leaf-dark); }
+    .btn-lavender { background: linear-gradient(180deg, #917CD9, #7C66C7); color: #fff; box-shadow: 0 4px 0 var(--lavender-dark); }
+    .btn-lavender:active { box-shadow: 0 1px 0 var(--lavender-dark); }
+    .btn-gold { background: linear-gradient(180deg, #F8C95A, #EAA92E); color: #4A3000; box-shadow: 0 4px 0 var(--gold-dark); }
+    .btn-gold:active { box-shadow: 0 1px 0 var(--gold-dark); }
+    .btn-coral { background: linear-gradient(180deg, #F08078, #E25B52); color: #fff; box-shadow: 0 4px 0 var(--coral-dark); }
+    .btn-coral:active { box-shadow: 0 1px 0 var(--coral-dark); }
+    .btn-soft { background: #FFFFFF; color: var(--ink-dark); border: 2px solid var(--border-soft); box-shadow: 0 4px 0 #D8E2D6; }
+    .btn-soft:active { box-shadow: 0 1px 0 #D8E2D6; }
+    .btn-sm { padding: 8px 13px; font-size: 13.5px; border-radius: 12px; }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.93);
+      border: 2px solid rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Anti-Forgetting Daily Mission Card */
+    .mission-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, #F3EDFF 0%, #E7F7EC 100%);
+      border: 2px solid #DDD3F8;
+      border-radius: 22px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .mission-banner.urgent {
+      background: linear-gradient(135deg, #FFF7DF 0%, #FDEEE8 100%);
+      border-color: #F3D184;
+    }
+    .fairy-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 220px; }
+    .fairy-avatar {
+      width: 54px; height: 54px; border-radius: 50%; background: #fff;
+      display: grid; place-items: center; font-size: 30px;
+      box-shadow: 0 4px 12px rgba(124, 102, 199, 0.16); flex-shrink: 0;
+      animation: gentleBob 3s ease-in-out infinite;
+    }
+    @keyframes gentleBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .fairy-text h2 { margin: 0 0 4px; font-size: 16.5px; }
+    .fairy-text p { margin: 0; font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+    .mission-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Unit Grid */
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .unit-card {
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.16s, border-color 0.16s;
+      box-shadow: 0 5px 0 #DDE7DB;
+    }
+    .unit-card:hover { transform: translateY(-2px); border-color: #9DD1AE; }
+    .unit-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .unit-badge {
+      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: var(--lavender-soft); color: var(--lavender-dark);
+    }
+    .unit-thirsty {
+      font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold-dark);
+    }
+    .unit-en { font-family: var(--font-en); font-size: 17.5px; font-weight: 800; margin: 0 0 2px; }
+    .unit-zh { font-size: 13px; color: var(--ink-muted); margin: 0 0 12px; }
+    .progress-bar-wrap { height: 10px; background: #EDF3EC; border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
+    .progress-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #5CC483, #3A8D5C); transition: width 0.4s ease; }
+    .unit-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+
+    /* Patch Selector */
+    .sub-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .patch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 13px; }
+    .patch-card {
+      background: #FFFFFF; border: 2px solid var(--border-soft); border-radius: 20px;
+      padding: 15px; box-shadow: 0 4px 0 #DDE7DB; display: flex; flex-direction: column; gap: 10px;
+    }
+    .patch-card.completed { border-color: #9DD6B1; background: linear-gradient(180deg, #FFFFFF, #F2FBF4); }
+    .patch-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; }
+    .patch-words { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-chip {
+      font-family: var(--font-en); font-size: 12.5px; font-weight: 700;
+      padding: 4px 8px; border-radius: 10px; background: #F4F7F3;
+      color: var(--ink-dark); border: 1px solid #E3EBE1;
+    }
+    .mini-chip.lv1 { background: #EDF9F0; color: #2D754A; border-color: #C7E8D0; }
+    .mini-chip.lv2 { background: #F1ECFE; color: #5E45A8; border-color: #D9CEFA; }
+    .mini-chip.lv3, .mini-chip.lv4 { background: #FFF6DD; color: #9A6400; border-color: #F2D68A; }
+    .mini-chip.thirsty { background: #FDECEB; color: #B83D35; border-color: #F4C0BC; }
+
+    /* Mode bar */
+    .mode-bar {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; padding: 11px;
+      background: #F5F9F4; border-radius: 16px; border: 1.5px solid var(--border-soft); align-items: center;
+    }
+    .mode-label { font-size: 12.5px; font-weight: 800; color: var(--ink-muted); }
+    .mode-chip {
+      border: 1.5px solid #D5E2D4; background: #fff; color: var(--ink-muted);
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .mode-chip.active { background: var(--lavender); color: #fff; border-color: var(--lavender-dark); }
+
+    /* Preview Card */
+    .preview-card {
+      max-width: 560px; margin: 0 auto; text-align: center; padding: 24px 18px;
+      background: #FFFFFF; border-radius: 26px; border: 2px solid #E0EAE0; box-shadow: var(--shadow-card);
+    }
+    .big-visual {
+      width: 112px; height: 112px; margin: 0 auto 12px; border-radius: 28px;
+      background: linear-gradient(135deg, #FFF9E6, #ECF9F0); border: 3px solid #E5F0E4;
+      display: grid; place-items: center; font-size: 58px; cursor: pointer; user-select: none;
+    }
+    .color-orb {
+      width: 72px; height: 72px; border-radius: 50%;
+      box-shadow: inset 0 -6px 12px rgba(0,0,0,0.16), 0 6px 16px rgba(0,0,0,0.15);
+      border: 4px solid #fff;
+    }
+    .syllable-display { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 6px 0 4px; }
+    .syl-piece {
+      font-family: var(--font-en); font-size: 32px; font-weight: 800;
+      padding: 4px 11px; border-radius: 13px; letter-spacing: 1px;
+    }
+    .syl-piece:nth-child(4n+1) { background: #E9F6EE; color: #246A41; }
+    .syl-piece:nth-child(4n+2) { background: #F1ECFE; color: #5E45A8; }
+    .syl-piece:nth-child(4n+3) { background: #FFF4D6; color: #A66E00; }
+    .syl-piece:nth-child(4n+4) { background: #E6F4FC; color: #1E6FA0; }
+
+    .phonetic-text { font-size: 15px; color: var(--ink-muted); margin-bottom: 6px; }
+    .meaning-text { font-size: 21px; font-weight: 800; margin-bottom: 12px; }
+    .phonics-box {
+      background: #FFF9E8; border: 1.5px dashed #ECC56B; border-radius: 14px;
+      padding: 10px 13px; font-size: 13.5px; color: #6B4C06; margin: 0 auto 10px;
+      text-align: left; line-height: 1.55;
+    }
+    .family-box {
+      background: #F3EFFF; border: 1.5px solid #DDD2FA; border-radius: 13px;
+      padding: 8px 13px; font-size: 13px; color: #4E3796; margin: 0 auto 12px;
+      text-align: left; line-height: 1.5;
+    }
+    .sentence-box {
+      background: #F4F8F4; border-radius: 14px; padding: 11px 13px; margin-bottom: 16px; cursor: pointer;
+    }
+    .sentence-en { font-family: var(--font-en); font-size: 16.5px; font-weight: 700; margin-bottom: 3px; }
+    .sentence-zh { font-size: 12.5px; color: var(--ink-muted); }
+
+    /* Game Arena */
+    .game-top { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .game-progress-track { flex: 1; height: 13px; background: #E7EFE6; border-radius: 999px; overflow: hidden; }
+    .game-progress-fill { height: 100%; background: linear-gradient(90deg, #7C66C7, #4AB074); border-radius: 999px; transition: width 0.35s ease; }
+    .stage-badge {
+      font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+      background: var(--lavender-soft); color: var(--lavender-dark); white-space: nowrap;
+    }
+    .question-box { max-width: 640px; margin: 0 auto; text-align: center; }
+    .prompt-title { font-size: 18px; font-weight: 800; margin: 0 0 12px; }
+    .audio-hero-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .speak-big-btn {
+      background: linear-gradient(135deg, #62B981, #3A8D5C); color: #fff; border: none;
+      border-radius: 18px; padding: 13px 24px; font-size: 17px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 5px 0 #26643E;
+    }
+    .speak-slow-btn {
+      background: #FFF6DD; color: #8A5A00; border: 2px solid #F2D17B;
+      border-radius: 16px; padding: 11px 15px; font-size: 14px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 0 #E0BC5E;
+    }
+
+    .options-grid-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; }
+    .option-card {
+      background: #FFFFFF; border: 2.5px solid #DCE7DB; border-radius: 20px; padding: 16px 12px;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 7px; min-height: 110px; box-shadow: 0 5px 0 #D5E2D4; user-select: none;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .option-card.correct { background: #E5F8EC; border-color: #3A8D5C; box-shadow: 0 5px 0 #2A6E46; animation: popSuccess 0.3s ease; }
+    .option-card.wrong { background: #FFF5F4; border-color: #EB9A94; animation: gentleShake 0.35s ease; }
+    .option-emoji { font-size: 48px; line-height: 1.1; }
+    .option-word { font-family: var(--font-en); font-size: 22px; font-weight: 800; }
+    .option-sub { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+
+    @keyframes popSuccess { 0% { transform: scale(1); } 45% { transform: scale(1.04); } 100% { transform: scale(1); } }
+    @keyframes gentleShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+
+    .answer-slots {
+      display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap;
+      min-height: 64px; padding: 11px 14px; background: #F6FAF5;
+      border: 2.5px dashed #BDD6C3; border-radius: 18px; margin: 12px 0 16px;
+    }
+    .slot-tile {
+      min-width: 44px; height: 48px; padding: 0 13px; border-radius: 13px;
+      font-family: var(--font-en); font-size: 24px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #FFFFFF; border: 2px solid #96CFA9; color: var(--leaf-dark);
+      box-shadow: 0 3px 0 #7EB992; cursor: pointer;
+    }
+    .slot-fixed {
+      min-width: 34px; height: 48px; padding: 0 7px; border-radius: 11px;
+      font-family: var(--font-en); font-size: 24px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #EDF3EC; color: var(--ink-dark);
+    }
+    .slot-blank {
+      min-width: 44px; height: 48px; border-radius: 13px;
+      border: 2.5px dashed #9B8AD6; background: #F7F4FF;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-en); font-size: 24px; font-weight: 800; color: var(--lavender-dark);
+    }
+    .slot-blank.filled { border-style: solid; background: #EFEBFD; cursor: pointer; }
+
+    .tile-bank { display: flex; align-items: center; justify-content: center; gap: 9px; flex-wrap: wrap; margin: 10px 0 16px; }
+    .bank-tile {
+      min-width: 50px; height: 50px; padding: 0 14px; border-radius: 15px;
+      border: 2px solid #D5CBEF; background: #FFFFFF; color: var(--lavender-dark);
+      font-family: var(--font-en); font-size: 22px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 0 #C5B8EA;
+    }
+    .bank-tile.used { opacity: 0.25; pointer-events: none; transform: scale(0.92); }
+
+    .feedback-bar {
+      min-height: 50px; margin-top: 12px; border-radius: 15px; padding: 11px 14px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 14.5px; font-weight: 800; opacity: 0; transform: translateY(5px); transition: all 0.2s;
+    }
+    .feedback-bar.show { opacity: 1; transform: translateY(0); }
+    .feedback-bar.good { background: #E4F7EB; color: #216A3F; border: 1.5px solid #AEE0C1; }
+    .feedback-bar.try { background: #FFF6E0; color: #8A5B00; border: 1.5px solid #F0D284; }
+
+    /* Garden & Report Cards */
+    .garden-scene {
+      background: linear-gradient(180deg, #E8F5FF 0%, #EDF8EE 38%, #D9F0D8 100%);
+      border: 2.5px solid #C8E5C9; border-radius: 24px; padding: 18px;
+    }
+    .garden-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+    .garden-plot {
+      background: rgba(255, 255, 255, 0.85); border: 2px solid #D4E8D4; border-radius: 16px;
+      padding: 10px 7px; text-align: center; cursor: pointer; position: relative;
+    }
+    .garden-plot.bloomed { background: #FFFFFF; border-color: #9DD6AE; box-shadow: 0 4px 10px rgba(58, 141, 92, 0.1); }
+    .garden-plot.thirsty { border-color: #F0B43C; background: #FFFDF5; }
+    .garden-plot.locked { opacity: 0.56; border-style: dashed; }
+    .plot-lv {
+      position: absolute; top: 5px; right: 6px; font-size: 11px; font-weight: 800;
+      padding: 1px 5px; border-radius: 999px; background: #EDF6EF; color: var(--leaf-dark);
+    }
+    .plot-icon { font-size: 32px; margin-bottom: 3px; display: block; }
+    .plot-word { font-family: var(--font-en); font-size: 13.5px; font-weight: 800; word-break: break-word; }
+    .plot-zh { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+    /* Report Dashboard */
+    .report-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .kpi-box {
+      background: #F7FBF7; border: 1.5px solid var(--border-soft); border-radius: 16px;
+      padding: 14px 12px; text-align: center;
+    }
+    .kpi-num { font-size: 24px; font-weight: 900; color: var(--leaf-dark); }
+    .kpi-label { font-size: 12px; color: var(--ink-muted); margin-top: 3px; font-weight: 700; }
+
+    .level-legend { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .lv-pill {
+      flex: 1; min-width: 100px; background: #fff; border: 1.5px solid var(--border-soft);
+      border-radius: 14px; padding: 10px; text-align: center;
+    }
+
+    .history-list { display: flex; flex-direction: column; gap: 10px; }
+    .history-item {
+      background: #FAFDF9; border: 1.5px solid var(--border-soft); border-radius: 15px;
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .score-badge {
+      font-size: 18px; font-weight: 900; padding: 5px 12px; border-radius: 12px;
+      background: var(--leaf-soft); color: var(--leaf-dark);
+    }
+
+    .filter-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+    .word-list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .wb-card {
+      background: #FFFFFF; border: 1.5px solid var(--border-soft); border-radius: 15px;
+      padding: 11px 13px; display: flex; align-items: center; gap: 11px; cursor: pointer;
+    }
+    .wb-icon { width: 44px; height: 44px; border-radius: 13px; background: #F4F9F4; display: grid; place-items: center; font-size: 24px; flex-shrink: 0; }
+    .wb-body { flex: 1; min-width: 0; }
+    .wb-en { font-family: var(--font-en); font-size: 16.5px; font-weight: 800; }
+    .wb-ipa { font-size: 11.5px; color: var(--ink-muted); margin-left: 5px; }
+    .wb-zh { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(25, 42, 31, 0.5); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 50; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF; border-radius: 26px; padding: 24px 20px; max-width: 470px; width: 100%;
+      max-height: 90vh; overflow-y: auto; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    }
+    .setting-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 0; border-bottom: 1px solid #EDF2EC; text-align: left; gap: 10px;
+    }
+    .setting-item:last-of-type { border-bottom: none; }
+
+    .confetti-piece {
+      position: fixed; top: -12px; font-size: 22px; z-index: 60; pointer-events: none;
+      animation: confettiFall 2.2s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 560px) {
+      .nav-tab { font-size: 12px; padding: 9px 4px; gap: 3px; }
+      .options-grid-2x2 { gap: 9px; }
+      .option-card { min-height: 98px; padding: 12px 8px; }
+      .option-emoji { font-size: 40px; }
+      .option-word { font-size: 19px; }
+      .syl-piece { font-size: 26px; }
+      .panel { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="magic-bg-layer" id="magicBg"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🧚‍♀️</div>
+        <div>
+          <div class="brand-title">魔法花园英语乐园</div>
+          <div class="brand-sub">2024新版 人教PEP 三年级上册 · 抗遗忘版</div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <span class="stat-pill blooms" id="statBlooms">🌸 0/111</span>
+        <span class="stat-pill streak" id="statStreak">🔥 0天</span>
+        <span class="stat-pill stars" id="statStars">✨ 0</span>
+        <button class="icon-btn" id="openSettingsBtn" title="家长与备份设置">⚙️</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" id="mainNav">
+      <button class="nav-tab active" data-tab="learn">🌱 魔法闯关</button>
+      <button class="nav-tab" data-tab="garden">🌸 我的花园</button>
+      <button class="nav-tab" data-tab="report">🏆 成绩单</button>
+      <button class="nav-tab" data-tab="wordbook">📖 单词书</button>
+    </nav>
+
+    <!-- VIEW 1: LEARN HOME -->
+    <section id="view-learn" class="view-section">
+      <div class="mission-banner" id="missionBanner">
+        <div class="fairy-left">
+          <div class="fairy-avatar" id="fairyAvatar">🌺</div>
+          <div class="fairy-text">
+            <h2 id="fairyGreeting">欢迎来到魔法花园！</h2>
+            <p id="fairySub">每次只需 3 分钟，按“艾宾浩斯浇水法”定时复现，让单词真正住进长期记忆里！</p>
+          </div>
+        </div>
+        <div class="mission-actions" id="missionActions"></div>
+      </div>
+
+      <div class="unit-grid" id="unitGrid">
+        <div class="panel" style="grid-column:1/-1;text-align:center;background:#FFFDF5;border:2px dashed #E8C568;">
+          <div style="font-size:34px;margin-bottom:6px;">📱✨</div>
+          <div style="font-size:15.5px;font-weight:800;color:#6E4D00;margin-bottom:4px;">正在唤醒魔法花园…</div>
+          <div style="font-size:13px;color:#7A6229;line-height:1.6;">如果停在这里未加载，请点击右上角 <strong>···</strong> 选择「在浏览器中打开」。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1B: UNIT PATCHES -->
+    <section id="view-unit" class="view-section hidden">
+      <div class="panel">
+        <div class="sub-header">
+          <button class="btn btn-soft btn-sm" id="backToUnitsBtn">← 返回单元</button>
+          <div style="text-align:right;">
+            <div id="unitViewTitle" style="font-size:18px;font-weight:800;"></div>
+            <div id="unitViewSub" style="font-size:12.5px;color:var(--ink-muted);"></div>
+          </div>
+        </div>
+
+        <div class="mode-bar">
+          <span class="mode-label">🪄 训练模式：</span>
+          <button class="mode-chip active" data-mode="smart">✨ 抗遗忘闯关（推荐）</button>
+          <button class="mode-chip" data-mode="listen_pic">🎧 听音寻宝</button>
+          <button class="mode-chip" data-mode="syllable">🧩 拼读积木</button>
+          <button class="mode-chip" data-mode="sentence_fill">📖 语境填空</button>
+          <button class="mode-chip" data-mode="spell">✏️ 听音拼写</button>
+        </div>
+
+        <div class="patch-grid" id="patchGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 1C: WORD PREVIEW -->
+    <section id="view-preview" class="view-section hidden">
+      <div class="sub-header">
+        <button class="btn btn-soft btn-sm" id="exitPreviewBtn">← 返回</button>
+        <div style="font-size:13.5px;font-weight:800;color:var(--ink-muted);" id="previewCounter">先认一认 · 1 / 5</div>
+        <button class="btn btn-lavender btn-sm" id="skipPreviewBtn">直接闯关 →</button>
+      </div>
+      <div class="preview-card" id="previewCard"></div>
+    </section>
+
+    <!-- VIEW 1D: GAME ARENA -->
+    <section id="view-game" class="view-section hidden">
+      <div class="panel">
+        <div class="game-top">
+          <button class="btn btn-soft btn-sm" id="exitGameBtn">✕ 退出</button>
+          <div class="game-progress-track">
+            <div class="game-progress-fill" id="gameProgressFill" style="width:0%"></div>
+          </div>
+          <span class="stage-badge" id="gameStageBadge">第1关</span>
+        </div>
+        <div class="question-box" id="questionBox"></div>
+        <div class="feedback-bar" id="feedbackBar"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MY MAGIC GARDEN -->
+    <section id="view-garden" class="view-section hidden">
+      <div class="garden-scene">
+        <div style="margin-bottom:12px;">
+          <h2 style="margin:0;font-size:19px;">🌸 我的魔法花园（5级抗遗忘成长）</h2>
+          <p style="margin:4px 0 10px;font-size:13px;color:var(--ink-muted);">
+            🌱种子 → 🌿Lv.1发芽 → 🌷Lv.2花苞 → 🌸Lv.3盛开 → 👑Lv.4永生花。带 💧 的花朵到了复习时间，给它浇浇水就不容易忘！
+          </p>
+          <div class="filter-row" id="gardenUnitFilter"></div>
+        </div>
+        <div class="garden-grid" id="gardenGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: GROWTH REPORT & SCORES -->
+    <section id="view-report" class="view-section hidden">
+      <div class="panel">
+        <div class="sub-header" style="margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;font-size:19px;">🏆 孩子的成长成绩单</h2>
+            <p style="margin:3px 0 0;font-size:13px;color:var(--ink-muted);">每次练习成绩永久留存，不会因为重新开始而清空。</p>
+          </div>
+          <button class="btn btn-coral btn-sm hidden" id="reportHardWordsBtn">🎯 专攻易忘词</button>
+        </div>
+
+        <div class="report-kpi-grid" id="reportKpis"></div>
+
+        <h3 style="margin:0 0 8px;font-size:15px;">🌱 记忆牢固度分布（艾宾浩斯成长阶段）</h3>
+        <div class="level-legend" id="reportLevels"></div>
+
+        <div id="hardWordsSection" style="margin-bottom:18px;"></div>
+
+        <h3 style="margin:0 0 10px;font-size:15px;">📅 历史成绩记录（最近 30 次）</h3>
+        <div class="history-list" id="reportHistory"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: WORDBOOK -->
+    <section id="view-wordbook" class="view-section hidden">
+      <div class="panel">
+        <div class="sub-header" style="margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;font-size:19px;">📖 单词魔法书</h2>
+            <p style="margin:3px 0 0;font-size:12.5px;color:var(--ink-muted);">点任意卡片听读音，随时查音节拆解与记忆等级。</p>
+          </div>
+        </div>
+        <div class="filter-row" id="wbUnitFilters"></div>
+        <div class="filter-row" id="wbStatusFilters">
+          <button class="mode-chip active" data-status="all">全部</button>
+          <button class="mode-chip" data-status="thirsty">💧 需浇水复习</button>
+          <button class="mode-chip" data-status="hard">🔥 易忘词</button>
+          <button class="mode-chip" data-status="learned">🌸 已学过</button>
+          <button class="mode-chip" data-status="unlearned">🌱 未学习</button>
+        </div>
+        <div class="word-list-grid" id="wordbookGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Celebration Modal -->
+  <div class="modal-backdrop" id="celebrationModal">
+    <div class="modal-card">
+      <div style="font-size:58px;margin-bottom:6px;">🌸✨🏆</div>
+      <h2 style="margin:0 0 6px;font-size:23px;color:var(--leaf-dark);" id="celebTitle">本轮通关啦！</h2>
+      <div id="celebScoreBadge" style="display:inline-block;margin:4px 0 10px;padding:6px 18px;border-radius:999px;background:#FFF6DD;color:#9A6200;font-size:19px;font-weight:900;"></div>
+      <p style="margin:0 0 16px;font-size:14.5px;color:var(--ink-muted);line-height:1.6;" id="celebDesc"></p>
+      <div id="celebBlooms" style="display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-bottom:18px;"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-soft btn-sm" id="celebReportBtn">🏆 看成绩单</button>
+        <button class="btn btn-primary" id="celebContinueBtn">继续下一个 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parent Settings & Backup Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card" style="text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:18px;">⚙️ 家长设置与成绩备份</h3>
+        <button class="icon-btn" id="closeSettingsBtn">✕</button>
+      </div>
+
+      <div class="setting-item">
+        <div>
+          <div style="font-weight:700;font-size:14.5px;">🔊 朗读口音</div>
+          <div style="font-size:12px;color:var(--ink-muted);">美式或英式英语</div>
+        </div>
+        <select id="settingAccent" style="padding:7px 9px;border-radius:10px;border:1.5px solid var(--border-soft);font-weight:700;">
+          <option value="en-US">美式英语 (US)</option>
+          <option value="en-GB">英式英语 (UK)</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <div>
+          <div style="font-weight:700;font-size:14.5px;">🐢 默认语速</div>
+          <div style="font-size:12px;color:var(--ink-muted);">稍慢更利于听清自然拼读</div>
+        </div>
+        <select id="settingRate" style="padding:7px 9px;border-radius:10px;border:1.5px solid var(--border-soft);font-weight:700;">
+          <option value="0.82">清晰适中 (推荐)</option>
+          <option value="0.68">慢速跟读</option>
+          <option value="0.95">标准语速</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <div>
+          <div style="font-weight:700;font-size:14.5px;">🎵 魔法音效</div>
+          <div style="font-size:12px;color:var(--ink-muted);">答对时的仙女叮咚音效</div>
+        </div>
+        <button class="btn btn-soft btn-sm" id="toggleSfxBtn">已开启</button>
+      </div>
+
+      <div class="setting-item" style="flex-direction:column;align-items:stretch;">
+        <div style="font-weight:700;font-size:14.5px;">💾 跨设备同步 / 备份成绩档案</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px;">所有成绩已自动保存在本机浏览器。如需把成绩同步到 iPad/另一部手机，点下方复制档案码，到新设备粘贴恢复即可！</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-lavender btn-sm" style="flex:1;" id="exportDataBtn">📋 复制成绩档案码</button>
+          <button class="btn btn-soft btn-sm" style="flex:1;" id="importDataBtn">📥 粘贴恢复成绩</button>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <div>
+          <div style="font-weight:700;font-size:14.5px;color:var(--coral-dark);">🗑️ 重置全部进度</div>
+          <div style="font-size:12px;color:var(--ink-muted);">谨慎操作，将清空成绩与花朵</div>
+        </div>
+        <button class="btn btn-soft btn-sm" style="color:var(--coral-dark);border-color:#F2C5C2;" id="resetProgressBtn">重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. 2024新版 人教PEP 三年级上册 完整词库（含拼读口诀+亲戚词+课本例句）
+    // =========================================================
+    const UNITS = [
+      {
+        id: 1, code: "Unit 1", en: "Making friends", zh: "交朋友", emoji: "🤝", flowerIcon: "🌷",
+        words: [
+          { word: "name", ipa: "/neɪm/", zh: "名字", emoji: "🏷️", syl: ["n", "a", "me"], tip: "a-e 组合发字母 A 本音 /eɪ/，末尾 e 不发音", fam: "a-e 家族：name(名字) · cake(蛋糕) · make(制作)", sen: "My name is Amy.", senZh: "我的名字叫艾米。", easy: true },
+          { word: "nice", ipa: "/naɪs/", zh: "友好的；愉快的", emoji: "🥰", syl: ["n", "i", "ce"], tip: "i-e 发 /aɪ/，c 遇到 e 发 /s/", fam: "i-e 家族：nice · like · five · nine", sen: "Nice to meet you!", senZh: "很高兴见到你！", easy: true, showHint: true },
+          { word: "ear", ipa: "/ɪə(r)/", zh: "耳朵", emoji: "👂", syl: ["ear"], tip: "ear 就像一只小耳朵，读作 /ɪə/", fam: "ear 变形记：ear(耳朵) → bear(熊) → year(年)", sen: "Point to your ear.", senZh: "指一指你的耳朵。", easy: true },
+          { word: "hand", ipa: "/hænd/", zh: "手", emoji: "✋", syl: ["h", "a", "nd"], tip: "h + and(和) = hand(手)，直接拼读超简单！", fam: "and 家族：and(和) → hand(手)", sen: "Wave your hand.", senZh: "挥挥你的手。", easy: true },
+          { word: "eye", ipa: "/aɪ/", zh: "眼睛", emoji: "👀", syl: ["e", "y", "e"], tip: "左右两个 e 像两只眼睛，中间 y 像小鼻子！", sen: "Look into my eyes.", senZh: "看着我的眼睛。", easy: true },
+          { word: "mouth", ipa: "/maʊθ/", zh: "嘴", emoji: "👄", syl: ["m", "ou", "th"], tip: "ou 发 /aʊ/，th 轻轻咬住舌尖发 /θ/", sen: "Open your mouth.", senZh: "张开你的嘴巴。", easy: false },
+          { word: "arm", ipa: "/ɑːm/", zh: "胳膊", emoji: "💪", syl: ["ar", "m"], tip: "ar 发长音 /ɑː/，加上 m 就是 arm", fam: "arm 变形记：arm(胳膊) → farm(农场)", sen: "Wave your arm.", senZh: "挥挥你的胳膊。", easy: true },
+          { word: "can", ipa: "/kæn/", zh: "可以；能", emoji: "👌", syl: ["c", "a", "n"], tip: "标准拼读词：c + a + n = can", fam: "短音 a 家族：can · cat · dad · hand", sen: "We can share.", senZh: "我们可以一起分享。", easy: true, showHint: true },
+          { word: "share", ipa: "/ʃeə(r)/", zh: "分享", emoji: "🎁", syl: ["sh", "are"], tip: "sh 发“嘘”的音 /ʃ/，加上 are 就是分享", sen: "I share my toys.", senZh: "我分享我的玩具。", easy: false, showHint: true },
+          { word: "smile", ipa: "/smaɪl/", zh: "微笑", emoji: "😊", syl: ["sm", "i", "le"], tip: "sm + i-e 发 /aɪ/，微笑时嘴角向上弯", sen: "I smile to my friend.", senZh: "我对朋友微笑。", easy: false },
+          { word: "listen", ipa: "/ˈlɪsn/", zh: "听；倾听", emoji: "🎧", syl: ["lis", "ten"], tip: "分成 lis + ten 两块记，注意里面的 t 不发音", sen: "Listen with care.", senZh: "认真倾听。", easy: false },
+          { word: "help", ipa: "/help/", zh: "帮助", emoji: "🫶", syl: ["h", "e", "lp"], tip: "直接拼读：h + e + l + p = help", sen: "I help my friend.", senZh: "我帮助我的朋友。", easy: true, showHint: true },
+          { word: "say", ipa: "/seɪ/", zh: "说；讲", emoji: "🗣️", syl: ["s", "ay"], tip: "ay 组合发 /eɪ/，s + ay = say", sen: "I say hello!", senZh: "我说你好！", easy: true, showHint: true },
+          { word: "and", ipa: "/ænd/", zh: "和；与", emoji: "➕", syl: ["a", "n", "d"], tip: "高频小词直接拼读 a-n-d", fam: "and(和) → hand(手) → panda(熊猫)", sen: "You and me.", senZh: "你和我。", easy: true, showHint: true },
+          { word: "goodbye", ipa: "/ˌɡʊdˈbaɪ/", zh: "再见", emoji: "👋", syl: ["good", "bye"], tip: "合成词：good(好) + bye(拜拜) = 再见！", sen: "Goodbye, Sarah!", senZh: "再见，萨拉！", easy: false },
+          { word: "toy", ipa: "/tɔɪ/", zh: "玩具", emoji: "🧸", syl: ["t", "oy"], tip: "oy 发 /ɔɪ/，和 boy(男孩) 长得很像", sen: "This is my toy.", senZh: "这是我的玩具。", easy: true },
+          { word: "friend", ipa: "/frend/", zh: "朋友", emoji: "👭", syl: ["fr", "ie", "nd"], tip: "记住中间藏着一个 ie，读作 /frend/", sen: "She is my good friend.", senZh: "她是我的好朋友。", easy: false },
+          { word: "good", ipa: "/ɡʊd/", zh: "好的", emoji: "👍", syl: ["g", "oo", "d"], tip: "两个 oo 像两只圆眼睛，发短音 /ʊ/", fam: "good(好的) → goodbye(再见)", sen: "Am I a good friend?", senZh: "我是一个好朋友吗？", easy: true, showHint: true }
+        ]
+      },
+      {
+        id: 2, code: "Unit 2", en: "Different families", zh: "不同的家庭", emoji: "🏡", flowerIcon: "🌻",
+        words: [
+          { word: "mum", ipa: "/mʌm/", zh: "妈妈（口语）", emoji: "👩", syl: ["m", "u", "m"], tip: "对称小词：m-u-m，u 发短音 /ʌ/", sen: "This is my mum.", senZh: "这是我的妈妈。", easy: true },
+          { word: "dad", ipa: "/dæd/", zh: "爸爸（口语）", emoji: "👨", syl: ["d", "a", "d"], tip: "对称小词：d-a-d，a 发 /æ/", sen: "This is my dad.", senZh: "这是我的爸爸。", easy: true },
+          { word: "mother", ipa: "/ˈmʌðə(r)/", zh: "母亲；妈妈", emoji: "🤱", syl: ["mo", "ther"], tip: "拆成 mo + ther，er 在词尾发轻音 /ə/", fam: "ther 家庭尾巴：mother · father · brother", sen: "My mother is nice.", senZh: "我的妈妈很友好。", easy: false },
+          { word: "father", ipa: "/ˈfɑːðə(r)/", zh: "父亲；爸爸", emoji: "👨‍💼", syl: ["fa", "ther"], tip: "和 mother 是双胞胎尾巴：fa + ther", fam: "ther 家庭尾巴：father · mother · brother", sen: "My father is tall.", senZh: "我的爸爸很高。", easy: false },
+          { word: "grandma", ipa: "/ˈɡrænmɑː/", zh: "奶奶；姥姥", emoji: "👵", syl: ["grand", "ma"], tip: "grand(年长的) + ma(妈妈) = 奶奶/姥姥", fam: "grand 长辈家族：grandma · grandpa · grandmother · grandfather", sen: "I love my grandma.", senZh: "我爱我的奶奶。", easy: false },
+          { word: "grandpa", ipa: "/ˈɡrænpɑː/", zh: "爷爷；姥爷", emoji: "👴", syl: ["grand", "pa"], tip: "grand(年长的) + pa(爸爸) = 爷爷/姥爷", fam: "grand 长辈家族：grandpa · grandma", sen: "Look at my grandpa.", senZh: "看我的爷爷。", easy: false },
+          { word: "grandmother", ipa: "/ˈɡrænmʌðə(r)/", zh: "（外）祖母", emoji: "👵", syl: ["grand", "mo", "ther"], tip: "长词不怕！grand + mother 合体就是它！", fam: "grand + mother = grandmother", sen: "She is my grandmother.", senZh: "她是我的祖母。", easy: false, showHint: true },
+          { word: "grandfather", ipa: "/ˈɡrænfɑːðə(r)/", zh: "（外）祖父", emoji: "👴", syl: ["grand", "fa", "ther"], tip: "长词拆开记：grand + father！", fam: "grand + father = grandfather", sen: "He is my grandfather.", senZh: "他是我的祖父。", easy: false, showHint: true },
+          { word: "sister", ipa: "/ˈsɪstə(r)/", zh: "姐；妹", emoji: "👧", syl: ["sis", "ter"], tip: "拆成 sis + ter，读起来像“西斯-特”", sen: "This is my sister.", senZh: "这是我的妹妹。", easy: false },
+          { word: "brother", ipa: "/ˈbrʌðə(r)/", zh: "哥；弟", emoji: "👦", syl: ["bro", "ther"], tip: "又是 ther 家族成员：bro + ther", fam: "ther 家庭尾巴：brother · mother · father", sen: "I have a brother.", senZh: "我有一个哥哥。", easy: false },
+          { word: "baby", ipa: "/ˈbeɪbi/", zh: "婴儿；幼小的", emoji: "👶", syl: ["ba", "by"], tip: "拆成 ba + by，y 在词尾发 /i/", sen: "This is my baby sister.", senZh: "这是我的小妹妹。", easy: true },
+          { word: "cousin", ipa: "/ˈkʌzn/", zh: "堂/表兄弟姐妹", emoji: "🧒", syl: ["cou", "sin"], tip: "拆成 cou + sin 两块记忆", sen: "Is that your cousin?", senZh: "那是你的表姐吗？", easy: false, showHint: true },
+          { word: "uncle", ipa: "/ˈʌŋkl/", zh: "叔/伯/舅/姑父", emoji: "🧔", syl: ["un", "cle"], tip: "拆成 un + cle，末尾 le 发 /l/", sen: "This is my uncle.", senZh: "这是我的叔叔。", easy: false, showHint: true },
+          { word: "aunt", ipa: "/ɑːnt/", zh: "姑/姨/婶/舅母", emoji: "👩‍🦰", syl: ["au", "nt"], tip: "au 发长音 /ɑː/，加上 nt", sen: "This is my aunt.", senZh: "这是我的阿姨。", easy: true, showHint: true },
+          { word: "family", ipa: "/ˈfæməli/", zh: "家；家庭", emoji: "👨‍👩‍👧‍👦", syl: ["fa", "mi", "ly"], tip: "三拍节奏记：fa - mi - ly！", sen: "I have a happy family.", senZh: "我有一个幸福的家。", easy: false },
+          { word: "me", ipa: "/miː/", zh: "我（宾格）", emoji: "🙋‍♀️", syl: ["m", "e"], tip: "超短小词，e 发长音 /iː/", sen: "Look! This is me.", senZh: "看！这就是我。", easy: true, showHint: true },
+          { word: "have", ipa: "/hæv/", zh: "有", emoji: "🤲", syl: ["h", "a", "ve"], tip: "末尾 e 不发音，读作 /hæv/", sen: "I have a big family.", senZh: "我有一个大家庭。", easy: true, showHint: true },
+          { word: "big", ipa: "/bɪɡ/", zh: "大的", emoji: "🐘", syl: ["b", "i", "g"], tip: "标准拼读词：b + i + g = big", sen: "My family is big.", senZh: "我的家庭很大。", easy: true, showHint: true },
+          { word: "small", ipa: "/smɔːl/", zh: "小的", emoji: "🐜", syl: ["sm", "all"], tip: "sm + all(全部) = small(小的)", fam: "all 家族：small(小的) · tall(高的)", sen: "Some families are small.", senZh: "有些家庭很小。", easy: true, showHint: true },
+          { word: "some", ipa: "/sʌm/", zh: "一些", emoji: "✨", syl: ["s", "o", "me"], tip: "和 come 长得很像，读作 /sʌm/", sen: "Some families are big.", senZh: "有些家庭很大。", easy: true, showHint: true }
+        ]
+      },
+      {
+        id: 3, code: "Unit 3", en: "Amazing animals", zh: "神奇的动物", emoji: "🐾", flowerIcon: "🌼",
+        words: [
+          { word: "pet", ipa: "/pet/", zh: "宠物", emoji: "🐾", syl: ["p", "e", "t"], tip: "标准拼读词：p + e + t = pet", sen: "Do you have a pet?", senZh: "你有宠物吗？", easy: true },
+          { word: "dog", ipa: "/dɒɡ/", zh: "狗", emoji: "🐶", syl: ["d", "o", "g"], tip: "标准拼读词：d + o + g = dog", fam: "短音 o 家族：dog · fox", sen: "I like your dog.", senZh: "我喜欢你的小狗。", easy: true },
+          { word: "cat", ipa: "/kæt/", zh: "猫", emoji: "🐱", syl: ["c", "a", "t"], tip: "标准拼读词：c + a + t = cat", fam: "短音 a 家族：cat · dad · can", sen: "I have a cute cat.", senZh: "我有一只可爱的猫。", easy: true },
+          { word: "fish", ipa: "/fɪʃ/", zh: "鱼；鱼肉", emoji: "🐟", syl: ["f", "i", "sh"], tip: "f + i + sh(/ʃ/) = fish", sen: "Swim like a fish.", senZh: "像小鱼一样游泳。", easy: true },
+          { word: "bird", ipa: "/bɜːd/", zh: "鸟", emoji: "🐦", syl: ["b", "ir", "d"], tip: "ir 组合发 /ɜː/，b + ir + d = bird", sen: "Sing like a bird.", senZh: "像小鸟一样唱歌。", easy: true },
+          { word: "rabbit", ipa: "/ˈræbɪt/", zh: "兔子", emoji: "🐰", syl: ["rab", "bit"], tip: "中间两个 b 像小兔子的两只长耳朵！", sen: "Hop like a rabbit.", senZh: "像小兔子一样跳。", easy: false },
+          { word: "fox", ipa: "/fɒks/", zh: "狐狸", emoji: "🦊", syl: ["f", "o", "x"], tip: "标准拼读词：f + o + x = fox", fam: "短音 o 家族：fox · dog", sen: "It is a fox!", senZh: "它是一只狐狸！", easy: true },
+          { word: "panda", ipa: "/ˈpændə/", zh: "大熊猫", emoji: "🐼", syl: ["pan", "da"], tip: "拆成 pan + da，读起来就像“潘-达”", sen: "The panda is cute.", senZh: "大熊猫真可爱。", easy: true },
+          { word: "monkey", ipa: "/ˈmʌŋki/", zh: "猴子", emoji: "🐵", syl: ["mon", "key"], tip: "拆成 mon + key(钥匙)，小猴子拿着钥匙！", sen: "It is a monkey.", senZh: "它是一只猴子。", easy: false },
+          { word: "tiger", ipa: "/ˈtaɪɡə(r)/", zh: "老虎", emoji: "🐯", syl: ["ti", "ger"], tip: "拆成 ti + ger，i 发 /aɪ/", sen: "Run like a tiger.", senZh: "像老虎一样奔跑。", easy: true },
+          { word: "elephant", ipa: "/ˈelɪfənt/", zh: "大象", emoji: "🐘", syl: ["el", "e", "phant"], tip: "三块拼图：el + e + phant（ph 发 /f/）", sen: "The elephant is big!", senZh: "大象好大呀！", easy: false },
+          { word: "lion", ipa: "/ˈlaɪən/", zh: "狮子", emoji: "🦁", syl: ["li", "on"], tip: "拆成 li + on，读作 /ˈlaɪən/", sen: "The lion is fast.", senZh: "狮子跑得很快。", easy: true },
+          { word: "giraffe", ipa: "/dʒəˈrɑːf/", zh: "长颈鹿", emoji: "🦒", syl: ["gi", "ra", "ffe"], tip: "两个 f 像长颈鹿高高的脖子！gi-ra-ffe", sen: "The giraffe is tall!", senZh: "长颈鹿好高呀！", easy: false },
+          { word: "animal", ipa: "/ˈænɪml/", zh: "动物", emoji: "🐾", syl: ["a", "ni", "mal"], tip: "三拍记住它：a - ni - mal", sen: "Animals are amazing.", senZh: "动物们真神奇。", easy: false, showHint: true },
+          { word: "zoo", ipa: "/zuː/", zh: "动物园", emoji: "🎪", syl: ["z", "oo"], tip: "z + oo(长音 /uː/) = zoo", sen: "Go to the zoo!", senZh: "去动物园吧！", easy: true },
+          { word: "like", ipa: "/laɪk/", zh: "喜欢", emoji: "❤️", syl: ["l", "i", "ke"], tip: "i-e 发 /aɪ/，末尾 e 不发音", fam: "i-e 家族：like · nice · five · nine", sen: "I like cats.", senZh: "我喜欢小猫。", easy: true, showHint: true },
+          { word: "go", ipa: "/ɡəʊ/", zh: "去；走", emoji: "🚶‍♀️", syl: ["g", "o"], tip: "两个字母超好记：g + o = go", sen: "Let us go!", senZh: "我们出发吧！", easy: true, showHint: true },
+          { word: "cute", ipa: "/kjuːt/", zh: "可爱的", emoji: "🎀", syl: ["c", "u", "te"], tip: "u-e 发 /juː/，c + u + te = cute", sen: "It is so cute!", senZh: "它太可爱啦！", easy: true, showHint: true },
+          { word: "tall", ipa: "/tɔːl/", zh: "高的", emoji: "📏", syl: ["t", "all"], tip: "t + all = tall，两个 l 高高站着", fam: "all 家族：tall(高的) · small(小的)", sen: "The giraffe is tall.", senZh: "长颈鹿很高。", easy: true, showHint: true },
+          { word: "fast", ipa: "/fɑːst/", zh: "快的", emoji: "⚡", syl: ["f", "a", "st"], tip: "f + a + st = fast，读起来利落又快", sen: "The lion is fast.", senZh: "狮子很快。", easy: true, showHint: true },
+          { word: "Miss", ipa: "/mɪs/", zh: "女士；老师", emoji: "👩‍🏫", syl: ["M", "i", "ss"], tip: "称呼女老师时首字母 M 要大写哦！", sen: "Good morning, Miss White!", senZh: "早上好，怀特老师！", easy: true }
+        ]
+      },
+      {
+        id: 4, code: "Unit 4", en: "Plants around us", zh: "我们周围的植物", emoji: "🌿", flowerIcon: "🌺",
+        words: [
+          { word: "apple", ipa: "/ˈæpl/", zh: "苹果", emoji: "🍎", syl: ["ap", "ple"], tip: "拆成 ap + ple，注意中间有两个 p", sen: "I like apples.", senZh: "我喜欢苹果。", easy: true },
+          { word: "banana", ipa: "/bəˈnɑːnə/", zh: "香蕉", emoji: "🍌", syl: ["ba", "na", "na"], tip: "很有节奏感：ba + na + na！", sen: "Do you like bananas?", senZh: "你喜欢香蕉吗？", easy: true },
+          { word: "orange", ipa: "/ˈɒrɪndʒ/", zh: "橙子；柑橘", emoji: "🍊", syl: ["o", "ran", "ge"], tip: "拆成 o + ran + ge，既表示橙子也表示橙色", sen: "This is an orange.", senZh: "这是一个橙子。", easy: false },
+          { word: "grape", ipa: "/ɡreɪp/", zh: "葡萄", emoji: "🍇", syl: ["gr", "a", "pe"], tip: "a-e 发 /eɪ/，gr + ape = grape", sen: "I like grapes.", senZh: "我喜欢葡萄。", easy: true },
+          { word: "plant", ipa: "/plɑːnt/", zh: "植物；种植", emoji: "🪴", syl: ["pl", "a", "nt"], tip: "pl + ant(蚂蚁) = plant，小蚂蚁在植物旁！", sen: "We can plant new trees.", senZh: "我们可以种新树。", easy: true },
+          { word: "tree", ipa: "/triː/", zh: "树", emoji: "🌳", syl: ["tr", "ee"], tip: "ee 发长音 /iː/，tr + ee = tree", fam: "ee 长音家族：tree · green · three · need", sen: "It is an apple tree.", senZh: "这是一棵苹果树。", easy: true },
+          { word: "flower", ipa: "/ˈflaʊə(r)/", zh: "花；花朵", emoji: "🌸", syl: ["fl", "ow", "er"], tip: "fl + ow(/aʊ/) + er = flower", sen: "Water the flower.", senZh: "给花儿浇浇水。", easy: false },
+          { word: "grass", ipa: "/ɡrɑːs/", zh: "草；草地", emoji: "🌱", syl: ["gr", "a", "ss"], tip: "gr + a + ss，末尾两个 s 像青草", sen: "The grass is green.", senZh: "小草是绿色的。", easy: true },
+          { word: "sun", ipa: "/sʌn/", zh: "太阳；阳光", emoji: "☀️", syl: ["s", "u", "n"], tip: "标准拼读词：s + u + n = sun", fam: "短音 u 家族：sun · cut · mum · duck", sen: "Plants need sun.", senZh: "植物需要阳光。", easy: true },
+          { word: "air", ipa: "/eə(r)/", zh: "空气", emoji: "💨", syl: ["air"], tip: "整体读 /eə/，新鲜空气 fresh air", sen: "Plants need air.", senZh: "植物需要空气。", easy: true, showHint: true },
+          { word: "water", ipa: "/ˈwɔːtə(r)/", zh: "水；浇水", emoji: "💧", syl: ["wa", "ter"], tip: "拆成 wa + ter 两块记", sen: "I water the grass.", senZh: "我给小草浇水。", easy: true },
+          { word: "farm", ipa: "/fɑːm/", zh: "农场", emoji: "🚜", syl: ["f", "ar", "m"], tip: "f + arm(胳膊) = farm(农场)！", fam: "arm 变形记：arm(胳膊) → farm(农场)", sen: "I like the farm.", senZh: "我喜欢农场。", easy: true },
+          { word: "garden", ipa: "/ˈɡɑːdn/", zh: "花园", emoji: "🏡", syl: ["gar", "den"], tip: "拆成 gar + den，就是我们的魔法花园！", sen: "Our school garden is nice.", senZh: "我们的学校花园很美。", easy: false },
+          { word: "school", ipa: "/skuːl/", zh: "学校", emoji: "🏫", syl: ["s", "ch", "ool"], tip: "ch 这里发 /k/，oo 发长音 /uː/", sen: "I love my school.", senZh: "我爱我的学校。", easy: false },
+          { word: "need", ipa: "/niːd/", zh: "需要", emoji: "🌟", syl: ["n", "ee", "d"], tip: "ee 发长音 /iː/，n + ee + d = need", fam: "ee 长音家族：need · tree · green · three", sen: "Plants need water.", senZh: "植物需要水。", easy: true, showHint: true },
+          { word: "new", ipa: "/njuː/", zh: "新的", emoji: "🆕", syl: ["n", "ew"], tip: "ew 发 /juː/，n + ew = new", sen: "Plant new trees.", senZh: "种下新树。", easy: true, showHint: true },
+          { word: "give", ipa: "/ɡɪv/", zh: "给", emoji: "🎁", syl: ["g", "i", "ve"], tip: "末尾 e 不发音，i 发短音 /ɪ/", sen: "Trees give us apples.", senZh: "树给了我们苹果。", easy: true, showHint: true },
+          { word: "us", ipa: "/ʌs/", zh: "我们（宾格）", emoji: "👧👦", syl: ["u", "s"], tip: "超短两字母：u + s = us", sen: "Plants give us fruit.", senZh: "植物给了我们水果。", easy: true, showHint: true },
+          { word: "them", ipa: "/ðem/", zh: "它们/他们", emoji: "🌿🌸", syl: ["th", "e", "m"], tip: "th 轻咬舌尖发 /ð/，加上 em", sen: "We can help them.", senZh: "我们可以帮助它们。", easy: true, showHint: true }
+        ]
+      },
+      {
+        id: 5, code: "Unit 5", en: "The colourful world", zh: "多彩的世界", emoji: "🎨", flowerIcon: "🪷",
+        words: [
+          { word: "colour", ipa: "/ˈkʌlə(r)/", zh: "颜色", emoji: "🎨", syl: ["co", "lour"], tip: "拆成 co + lour，人教版英式拼法带 u", sen: "What colour is it?", senZh: "它是什么颜色的？", easy: false },
+          { word: "red", ipa: "/red/", zh: "红色（的）", emoji: "🔴", colorHex: "#E84A4A", syl: ["r", "e", "d"], tip: "标准拼读词：r + e + d = red", sen: "It is red!", senZh: "它是红色的！", easy: true },
+          { word: "yellow", ipa: "/ˈjeləʊ/", zh: "黄色（的）", emoji: "🟡", colorHex: "#F6C936", syl: ["yel", "low"], tip: "拆成 yel + low，中间有两个 l", sen: "The sun is yellow.", senZh: "太阳是黄色的。", easy: false },
+          { word: "blue", ipa: "/bluː/", zh: "蓝色（的）", emoji: "🔵", colorHex: "#3C8CE7", syl: ["bl", "ue"], tip: "bl + ue(/uː/) = blue，像蓝色的天空", sen: "The sea is blue.", senZh: "大海是蓝色的。", easy: true },
+          { word: "green", ipa: "/ɡriːn/", zh: "绿色（的）", emoji: "🟢", colorHex: "#42B167", syl: ["gr", "ee", "n"], tip: "ee 发长音 /iː/，gr + ee + n = green", fam: "ee 长音家族：green · tree · three · need", sen: "The grass is green.", senZh: "小草是绿色的。", easy: true },
+          { word: "orange", ipa: "/ˈɒrɪndʒ/", zh: "橙色（的）", emoji: "🟠", colorHex: "#F58A2C", syl: ["o", "ran", "ge"], tip: "和橙子是同一个词哦：o-ran-ge", sen: "Red and yellow make orange.", senZh: "红色加黄色变成橙色。", easy: false },
+          { word: "purple", ipa: "/ˈpɜːpl/", zh: "紫色（的）", emoji: "🟣", colorHex: "#8F5ED6", syl: ["pur", "ple"], tip: "拆成 pur + ple，ur 发 /ɜː/", sen: "I like purple flowers.", senZh: "我喜欢紫色的花。", easy: false },
+          { word: "brown", ipa: "/braʊn/", zh: "棕色（的）", emoji: "🟤", colorHex: "#8E5A38", syl: ["br", "ow", "n"], tip: "ow 发 /aʊ/，br + ow + n = brown", sen: "It is a brown bear.", senZh: "它是一只棕熊。", easy: true },
+          { word: "pink", ipa: "/pɪŋk/", zh: "粉色（的）", emoji: "🩷", colorHex: "#F58BB0", syl: ["p", "i", "nk"], tip: "p + ink(墨水) = pink(粉红色)！", sen: "I like pink flowers.", senZh: "我喜欢粉色的花。", easy: true },
+          { word: "black", ipa: "/blæk/", zh: "黑色（的）", emoji: "⚫", colorHex: "#2B2D30", syl: ["bl", "a", "ck"], tip: "ck 发 /k/，bl + a + ck = black", fam: "ck 结尾家族：black · duck", sen: "Black and white.", senZh: "黑色和白色。", easy: true },
+          { word: "white", ipa: "/waɪt/", zh: "白色（的）", emoji: "⚪", colorHex: "#F8FAFC", syl: ["wh", "i", "te"], tip: "wh 发 /w/，i-e 发 /aɪ/", sen: "Snow is white.", senZh: "雪是白色的。", easy: true },
+          { word: "bear", ipa: "/beə(r)/", zh: "熊", emoji: "🐻", syl: ["b", "ear"], tip: "b + ear(耳朵) = bear(熊)，小熊有圆耳朵！", fam: "ear 变形记：ear(耳朵) → bear(熊) → year(年)", sen: "I see a brown bear.", senZh: "我看见一只棕熊。", easy: true },
+          { word: "duck", ipa: "/dʌk/", zh: "鸭子", emoji: "🦆", syl: ["d", "u", "ck"], tip: "d + u + ck = duck", fam: "ck 结尾家族：duck · black", sen: "It is a yellow duck.", senZh: "它是一只小黄鸭。", easy: true },
+          { word: "sea", ipa: "/siː/", zh: "海洋", emoji: "🌊", syl: ["s", "ea"], tip: "ea 发长音 /iː/，和 see(看见) 同音", sen: "I see the blue sea.", senZh: "我看见蓝色的大海。", easy: true },
+          { word: "make", ipa: "/meɪk/", zh: "制作；使出现", emoji: "🪄", syl: ["m", "a", "ke"], tip: "a-e 发 /eɪ/，m + a + ke = make", fam: "a-e 家族：make · cake · name", sen: "Blue and yellow make green.", senZh: "蓝色和黄色调出绿色。", easy: true, showHint: true },
+          { word: "draw", ipa: "/drɔː/", zh: "画画", emoji: "🖍️", syl: ["dr", "aw"], tip: "aw 发长音 /ɔː/，dr + aw = draw", sen: "Let us draw some birds.", senZh: "我们来画一些小鸟吧。", easy: true }
+        ]
+      },
+      {
+        id: 6, code: "Unit 6", en: "Useful numbers", zh: "有用的数字", emoji: "🎂", flowerIcon: "💐",
+        words: [
+          { word: "one", ipa: "/wʌn/", zh: "一", emoji: "1️⃣", syl: ["o", "ne"], tip: "特殊读音小明星：o-n-e 读作 /wʌn/", sen: "One apple, please.", senZh: "请给我一个苹果。", easy: true },
+          { word: "two", ipa: "/tuː/", zh: "二", emoji: "2️⃣", syl: ["t", "wo"], tip: "中间的 w 悄悄不发音，读作 /tuː/", sen: "I have two cats.", senZh: "我有两只猫。", easy: true },
+          { word: "three", ipa: "/θriː/", zh: "三", emoji: "3️⃣", syl: ["thr", "ee"], tip: "th 轻咬舌尖 + r + ee(/iː/)", fam: "ee 长音家族：three · tree · green · need", sen: "Three little birds.", senZh: "三只小鸟。", easy: true },
+          { word: "four", ipa: "/fɔː(r)/", zh: "四", emoji: "4️⃣", syl: ["f", "our"], tip: "f + our = four，刚好 4 个字母代表 4！", sen: "I have four apples.", senZh: "我有四个苹果。", easy: true },
+          { word: "five", ipa: "/faɪv/", zh: "五", emoji: "5️⃣", syl: ["f", "i", "ve"], tip: "i-e 发 /aɪ/，f + i + ve = five", fam: "i-e 家族：five · nine · like · nice", sen: "I am five years old.", senZh: "我五岁了。", easy: true },
+          { word: "six", ipa: "/sɪks/", zh: "六", emoji: "6️⃣", syl: ["s", "i", "x"], tip: "超好拼读：s + i + x = six", sen: "That is six yuan.", senZh: "那是六元。", easy: true },
+          { word: "seven", ipa: "/ˈsevn/", zh: "七", emoji: "7️⃣", syl: ["se", "ven"], tip: "拆成 se + ven 两块拼", sen: "It is seven o'clock!", senZh: "七点钟啦！", easy: true },
+          { word: "eight", ipa: "/eɪt/", zh: "八", emoji: "8️⃣", syl: ["ei", "ght"], tip: "中间 gh 不发音，ei + ght 读作 /eɪt/", sen: "I am eight years old.", senZh: "我八岁了。", easy: false },
+          { word: "nine", ipa: "/naɪn/", zh: "九", emoji: "9️⃣", syl: ["n", "i", "ne"], tip: "i-e 发 /aɪ/，n + i + ne = nine", fam: "i-e 家族：nine · five · like · nice", sen: "I see nine flowers!", senZh: "我看见九朵花！", easy: true },
+          { word: "ten", ipa: "/ten/", zh: "十", emoji: "🔟", syl: ["t", "e", "n"], tip: "超标准拼读词：t + e + n = ten", sen: "I have ten yuan.", senZh: "我有十元钱。", easy: true },
+          { word: "old", ipa: "/əʊld/", zh: "……岁的；老的", emoji: "🎈", syl: ["o", "ld"], tip: "o + ld = old，问年龄用 How old", sen: "How old are you?", senZh: "你几岁了？", easy: true, showHint: true },
+          { word: "year", ipa: "/jɪə(r)/", zh: "年", emoji: "📅", syl: ["y", "ear"], tip: "y + ear(耳朵) = year(年)！", fam: "ear 变形记：ear(耳朵) → bear(熊) → year(年)", sen: "I am nine years old.", senZh: "我九岁了。", easy: true },
+          { word: "o'clock", ipa: "/əˈklɒk/", zh: "……点钟", emoji: "⏰", syl: ["o'", "clock"], tip: "o' + clock(时钟) = 几点钟", sen: "It is seven o'clock.", senZh: "现在七点钟了。", easy: false },
+          { word: "cake", ipa: "/keɪk/", zh: "蛋糕", emoji: "🎂", syl: ["c", "a", "ke"], tip: "a-e 发 /eɪ/，c + a + ke = cake", fam: "a-e 家族：cake · make · name", sen: "Have some cake.", senZh: "吃点蛋糕吧。", easy: true },
+          { word: "cut", ipa: "/kʌt/", zh: "切；割", emoji: "🔪", syl: ["c", "u", "t"], tip: "标准拼读词：c + u + t = cut", fam: "短音 u 家族：cut · sun · mum · duck", sen: "Let us cut the cake!", senZh: "我们来切蛋糕吧！", easy: true },
+          { word: "eat", ipa: "/iːt/", zh: "吃", emoji: "😋", syl: ["ea", "t"], tip: "ea 发长音 /iː/，ea + t = eat", sen: "Let us eat!", senZh: "我们吃吧！", easy: true, showHint: true },
+          { word: "piece", ipa: "/piːs/", zh: "块；片", emoji: "🍰", syl: ["p", "ie", "ce"], tip: "ie 发长音 /iː/，一块蛋糕 a piece of cake", sen: "One more piece!", senZh: "再来一块！", easy: false }
+        ]
+      }
+    ];
+
+    const ALL_WORDS = [];
+    const WORD_MAP = {};
+    UNITS.forEach(u => {
+      u.words.forEach((w, idx) => {
+        const key = `${u.id}:${w.word}:${idx}`;
+        const item = Object.assign({}, w, { key, unitId: u.id, unitCode: u.code, flowerIcon: u.flowerIcon });
+        ALL_WORDS.push(item);
+        WORD_MAP[key] = item;
+      });
+    });
+
+    // =========================================================
+    // 2. Spaced Repetition (艾宾浩斯5级成长) & Permanent Score Storage
+    // =========================================================
+    // Review intervals in hours: Lv.1 -> 12h (next day), Lv.2 -> 72h (3 days), Lv.3 -> 168h (7 days), Lv.4 -> permanent!
+    const REVIEW_HOURS = { 1: 12, 2: 72, 3: 168, 4: 99999 };
+    const LEVEL_META = [
+      { lv: 0, icon: "🌱", name: "种子", desc: "未学习" },
+      { lv: 1, icon: "🌿", name: "发芽", desc: "初次记住" },
+      { lv: 2, icon: "🌷", name: "花苞", desc: "巩固中" },
+      { lv: 3, icon: "🌸", name: "盛开", desc: "比较牢固" },
+      { lv: 4, icon: "👑", name: "永生花", desc: "彻底牢记" }
+    ];
+
+    const STORAGE_KEY = "magic_garden_pep3a_v2";
+    const DEFAULT_STATE = {
+      words: {},       // key -> { lv: 0..4, nextReviewAt: ms, correct: n, wrong: n, lastAt: ms }
+      history: [],     // [{ id, dateStr, title, score, accuracy, totalQ, correctQ, wordCount, newLearned }]
+      streakDays: 0,
+      lastStudyDay: "",
+      stars: 0,
+      settings: { accent: "en-US", rate: 0.82, sfx: true }
+    };
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatDateTime(ts) {
+      const d = new Date(ts);
+      return `${d.getMonth() + 1}月${d.getDate()}日 ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          // Smoothly migrate v1 progress if present
+          const v1 = localStorage.getItem("magic_garden_pep3a_v1");
+          if (v1) {
+            const p1 = JSON.parse(v1);
+            const migrated = cloneDefaultState();
+            migrated.stars = p1.stars || 0;
+            Object.keys(p1.mastered || {}).forEach(k => {
+              if (WORD_MAP[k]) {
+                migrated.words[k] = { lv: 1, nextReviewAt: Date.now() + 12 * 3600000, correct: 1, wrong: 0, lastAt: Date.now() };
+              }
+            });
+            return migrated;
+          }
+          return cloneDefaultState();
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          words: parsed.words || {},
+          history: Array.isArray(parsed.history) ? parsed.history : [],
+          streakDays: parsed.streakDays || 0,
+          lastStudyDay: parsed.lastStudyDay || "",
+          stars: parsed.stars || 0,
+          settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {})
+        };
+      } catch (e) {
+        return cloneDefaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHeaderStats();
+    }
+
+    function getWordRec(key) {
+      return state.words[key] || { lv: 0, nextReviewAt: 0, correct: 0, wrong: 0, lastAt: 0 };
+    }
+
+    function isWordThirsty(key) {
+      const rec = getWordRec(key);
+      return rec.lv >= 1 && rec.lv < 4 && rec.nextReviewAt > 0 && Date.now() >= rec.nextReviewAt;
+    }
+
+    function getThirstyWords() {
+      return ALL_WORDS.filter(w => isWordThirsty(w.key));
+    }
+
+    function getHardWords() {
+      return ALL_WORDS
+        .filter(w => getWordRec(w.key).wrong > 0 && getWordRec(w.key).lv < 4)
+        .sort((a, b) => getWordRec(b.key).wrong - getWordRec(a.key).wrong);
+    }
+
+    function recordDailyStreak() {
+      const today = todayKey();
+      if (state.lastStudyDay === today) return;
+      const yesterday = new Date(Date.now() - 86400000);
+      const yKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}`;
+      if (state.lastStudyDay === yKey) state.streakDays = (state.streakDays || 0) + 1;
+      else state.streakDays = 1;
+      state.lastStudyDay = today;
+    }
+
+    // =========================================================
+    // 3. Audio & Speech Synthesis
+    // =========================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.13, type = "sine", vol = 0.11, delay = 0) {
+      if (!state.settings.sfx) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      tap: () => playTone(520, 0.07, "triangle", 0.08),
+      correct: () => {
+        playTone(587.33, 0.13, "sine", 0.11, 0);
+        playTone(783.99, 0.15, "sine", 0.11, 0.08);
+        playTone(1046.5, 0.24, "sine", 0.11, 0.16);
+      },
+      gentleWrong: () => {
+        playTone(330, 0.14, "triangle", 0.08, 0);
+        playTone(293.66, 0.18, "triangle", 0.07, 0.1);
+      },
+      celebrate: () => {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, 0.22, "sine", 0.11, i * 0.085));
+      }
+    };
+
+    let cachedVoices = [];
+    function refreshVoices() {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        cachedVoices = window.speechSynthesis.getVoices();
+      } catch (e) {}
+    }
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function speak(text, slow = false) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const accent = state.settings.accent || "en-US";
+        utter.lang = accent;
+        utter.rate = slow ? 0.58 : Number(state.settings.rate || 0.82);
+        utter.pitch = 1.05;
+        if (cachedVoices.length) {
+          const preferred = cachedVoices.find(v => v.lang === accent && /Samantha|Daniel|Karen|Google|Natural|Aria|Jenny/i.test(v.name))
+            || cachedVoices.find(v => v.lang === accent)
+            || cachedVoices.find(v => v.lang.startsWith("en"));
+          if (preferred) utter.voice = preferred;
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // 4. Visual Helpers
+    // =========================================================
+    function initMagicBackground() {
+      const bg = document.getElementById("magicBg");
+      const colors = ["#B6E5C6", "#D9CCFA", "#FBE09B", "#F9C6D0", "#BFE4F8"];
+      for (let i = 0; i < 16; i++) {
+        const dot = document.createElement("div");
+        dot.className = "sparkle-dot";
+        const size = 8 + Math.random() * 13;
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.left = Math.random() * 100 + "%";
+        dot.style.background = colors[i % colors.length];
+        dot.style.animationDuration = (14 + Math.random() * 16) + "s";
+        dot.style.animationDelay = (-Math.random() * 20) + "s";
+        bg.appendChild(dot);
+      }
+    }
+
+    function renderWordVisualHTML(item, size = "big") {
+      if (item.colorHex) {
+        const dim = size === "big" ? 72 : size === "option" ? 46 : 28;
+        const border = item.colorHex === "#F8FAFC" ? "3px solid #D5DEE6" : "3px solid #fff";
+        return `<div class="color-orb" style="width:${dim}px;height:${dim}px;background:${item.colorHex};border:${border};"></div>`;
+      }
+      return `<span>${item.emoji}</span>`;
+    }
+
+    function launchConfetti() {
+      const icons = ["🌸", "✨", "🌷", "🌼", "⭐", "🦋", "🌿"];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.textContent = icons[i % icons.length];
+        el.style.left = (Math.random() * 96 + 2) + "vw";
+        el.style.animationDelay = (Math.random() * 0.5) + "s";
+        el.style.fontSize = (18 + Math.random() * 13) + "px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      }
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // =========================================================
+    // 5. Navigation & Header Stats
+    // =========================================================
+    let selectedUnitId = 1;
+    let selectedMode = "smart";
+    let gardenFilterUnit = "all";
+    let wbFilterUnit = "all";
+    let wbFilterStatus = "all";
+
+    function showSection(sectionId) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.add("hidden"));
+      document.getElementById(sectionId).classList.remove("hidden");
+      const inGame = (sectionId === "view-game" || sectionId === "view-preview");
+      document.getElementById("mainNav").classList.toggle("hidden", inGame);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      if (tab === "learn") { renderUnitsHome(); showSection("view-learn"); }
+      else if (tab === "garden") { renderGardenView(); showSection("view-garden"); }
+      else if (tab === "report") { renderReportView(); showSection("view-report"); }
+      else if (tab === "wordbook") { renderWordbookView(); showSection("view-wordbook"); }
+    }
+
+    function updateHeaderStats() {
+      const learnedCount = ALL_WORDS.filter(w => getWordRec(w.key).lv >= 1).length;
+      document.getElementById("statBlooms").textContent = `🌸 ${learnedCount}/${ALL_WORDS.length}`;
+      document.getElementById("statStreak").textContent = `🔥 ${state.streakDays}天`;
+      document.getElementById("statStars").textContent = `✨ ${state.stars}`;
+    }
+
+    // =========================================================
+    // 6. Units Home (with Daily Anti-Forgetting Watering Banner)
+    // =========================================================
+    function renderUnitsHome() {
+      updateHeaderStats();
+      const thirsty = getThirstyWords();
+      const hard = getHardWords();
+      const banner = document.getElementById("missionBanner");
+      const actions = document.getElementById("missionActions");
+      const greeting = document.getElementById("fairyGreeting");
+      const sub = document.getElementById("fairySub");
+      const avatar = document.getElementById("fairyAvatar");
+
+      actions.innerHTML = "";
+      if (thirsty.length > 0) {
+        banner.className = "mission-banner urgent";
+        avatar.textContent = "💧";
+        greeting.textContent = `有 ${thirsty.length} 朵花儿口渴啦，快去浇水抗遗忘！`;
+        sub.textContent = "艾宾浩斯提醒：趁刚要忘记的时候复习一次，记忆效果翻倍哦！";
+        const btn = document.createElement("button");
+        btn.className = "btn btn-gold btn-sm";
+        btn.textContent = `💧 立刻浇水复习 (${Math.min(6, thirsty.length)}词)`;
+        btn.onclick = () => {
+          SFX.tap();
+          selectedMode = "smart";
+          startSession(thirsty.slice(0, 6), "💧 抗遗忘定时浇水", false);
+        };
+        actions.appendChild(btn);
+      } else {
+        banner.className = "mission-banner";
+        avatar.textContent = "🌺";
+        const learned = ALL_WORDS.filter(w => getWordRec(w.key).lv >= 1).length;
+        greeting.textContent = learned === 0
+          ? "欢迎来到魔法花园！选一个单元开始种花吧 🌱"
+          : `太棒啦！已种下 ${learned} 朵花，花园水润润的 ✨`;
+        sub.textContent = "每次浇灌 5 个词，成绩自动永久保留。过半天/3天/7天记得回来浇水升级永生花！";
+      }
+
+      if (hard.length > 0) {
+        const hBtn = document.createElement("button");
+        hBtn.className = "btn btn-coral btn-sm";
+        hBtn.textContent = `🎯 专攻易忘词 (${hard.length})`;
+        hBtn.onclick = () => {
+          SFX.tap();
+          selectedMode = "smart";
+          startSession(hard.slice(0, 5), "🎯 易忘词专项消灭", true);
+        };
+        actions.appendChild(hBtn);
+      }
+
+      const grid = document.getElementById("unitGrid");
+      grid.innerHTML = "";
+      UNITS.forEach(u => {
+        const unitWords = ALL_WORDS.filter(w => w.unitId === u.id);
+        const learned = unitWords.filter(w => getWordRec(w.key).lv >= 1).length;
+        const unitThirsty = unitWords.filter(w => isWordThirsty(w.key)).length;
+        const pct = Math.round((learned / unitWords.length) * 100);
+
+        const card = document.createElement("div");
+        card.className = "unit-card";
+        card.innerHTML = `
+          <div class="unit-head">
+            <span class="unit-badge">${u.code}</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              ${unitThirsty > 0 ? `<span class="unit-thirsty">💧 ${unitThirsty}词需复习</span>` : ""}
+              <span style="font-size:26px;">${u.emoji}</span>
+            </div>
+          </div>
+          <div class="unit-en">${u.en}</div>
+          <div class="unit-zh">${u.zh} · 共 ${unitWords.length} 词</div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+          <div class="unit-meta">
+            <span>${u.flowerIcon} 已点亮 ${learned}/${unitWords.length}</span>
+            <span>${pct}%</span>
+          </div>
+        `;
+        card.onclick = () => { SFX.tap(); openUnitView(u.id); };
+        grid.appendChild(card);
+      });
+    }
+
+    function openUnitView(unitId) {
+      selectedUnitId = unitId;
+      const u = UNITS.find(x => x.id === unitId);
+      const unitWords = ALL_WORDS.filter(w => w.unitId === unitId);
+      document.getElementById("unitViewTitle").textContent = `${u.emoji} ${u.code} · ${u.en}`;
+      document.getElementById("unitViewSub").textContent = `${u.zh}（每组 5~6 词，重复玩会持续升级花朵，不会清空成绩）`;
+
+      const patchGrid = document.getElementById("patchGrid");
+      patchGrid.innerHTML = "";
+
+      const patches = [];
+      for (let i = 0; i < unitWords.length; i += 5) patches.push(unitWords.slice(i, i + 5));
+      if (patches.length > 1 && patches[patches.length - 1].length <= 2) {
+        const tail = patches.pop();
+        patches[patches.length - 1] = patches[patches.length - 1].concat(tail);
+      }
+
+      patches.forEach((group, idx) => {
+        const learned = group.filter(w => getWordRec(w.key).lv >= 1).length;
+        const thirstyCount = group.filter(w => isWordThirsty(w.key)).length;
+        const isDone = learned === group.length;
+
+        const chipsHtml = group.map(w => {
+          const rec = getWordRec(w.key);
+          const thirsty = isWordThirsty(w.key);
+          const cls = thirsty ? "thirsty" : (rec.lv > 0 ? `lv${rec.lv}` : "");
+          const badge = thirsty ? "💧" : LEVEL_META[rec.lv].icon;
+          return `<span class="mini-chip ${cls}">${badge} ${w.word}</span>`;
+        }).join("");
+
+        const card = document.createElement("div");
+        card.className = "patch-card" + (isDone ? " completed" : "");
+        card.innerHTML = `
+          <div class="patch-title">
+            <span>${thirstyCount > 0 ? "💧" : (isDone ? "🌸" : "🌱")} 第 ${idx + 1} 号花圃</span>
+            <span style="font-size:12.5px;color:var(--ink-muted);">${learned}/${group.length}</span>
+          </div>
+          <div class="patch-words">${chipsHtml}</div>
+          <button class="btn ${thirstyCount > 0 ? 'btn-gold' : (isDone ? 'btn-soft' : 'btn-primary')} btn-sm" style="margin-top:auto;" data-act="start">
+            ${thirstyCount > 0 ? "💧 浇水升级花朵" : (isDone ? "✨ 再次巩固升级" : "🪄 开始学习闯关")}
+          </button>
+        `;
+        card.querySelector('[data-act="start"]').onclick = () => {
+          SFX.tap();
+          const hasUnlearned = group.some(w => getWordRec(w.key).lv === 0);
+          startSession(group, `${u.code} 第 ${idx + 1} 号花圃`, hasUnlearned);
+        };
+        patchGrid.appendChild(card);
+      });
+
+      showSection("view-unit");
+    }
+
+    // =========================================================
+    // 7. Interactive Word Preview (Phonics + Word Family + Example)
+    // =========================================================
+    let sessionWords = [];
+    let sessionTitle = "";
+    let previewIdx = 0;
+
+    function startSession(words, title, showPreview = true) {
+      sessionWords = words;
+      sessionTitle = title;
+      if (showPreview && selectedMode === "smart") {
+        previewIdx = 0;
+        renderPreviewCard();
+        showSection("view-preview");
+      } else {
+        startGame(words, title);
+      }
+    }
+
+    function renderPreviewCard() {
+      const item = sessionWords[previewIdx];
+      document.getElementById("previewCounter").textContent = `先认一认 · ${previewIdx + 1} / ${sessionWords.length}`;
+      const sylHtml = item.syl.map(s => `<span class="syl-piece">${s}</span>`).join("");
+
+      const card = document.getElementById("previewCard");
+      card.innerHTML = `
+        <div class="big-visual" id="pvVisual">${renderWordVisualHTML(item, "big")}</div>
+        <div class="syllable-display">${sylHtml}</div>
+        <div class="phonetic-text">${item.ipa}</div>
+        <div class="meaning-text">${item.zh}</div>
+        <div style="display:flex;justify-content:center;gap:9px;margin-bottom:14px;">
+          <button class="btn btn-primary btn-sm" id="pvSpeakBtn">🔊 听读音</button>
+          <button class="btn btn-gold btn-sm" id="pvSlowBtn">🐢 慢速跟读</button>
+        </div>
+        <div class="phonics-box">🪄 <strong>拼读记忆法：</strong>${item.tip}</div>
+        ${item.fam ? `<div class="family-box">🔗 <strong>魔法亲戚词（一起记不混淆）：</strong>${item.fam}</div>` : ""}
+        <div class="sentence-box" id="pvSentenceBtn">
+          <div class="sentence-en">🔊 ${item.sen}</div>
+          <div class="sentence-zh">${item.senZh}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:10px;">
+          <button class="btn btn-soft btn-sm" id="pvPrevBtn" ${previewIdx === 0 ? "disabled style='opacity:0.4'" : ""}>← 上一个</button>
+          <button class="btn btn-lavender" id="pvNextBtn" style="flex:1;">
+            ${previewIdx === sessionWords.length - 1 ? "✨ 记熟啦，开始闯关！" : "下一个 →"}
+          </button>
+        </div>
+      `;
+
+      document.getElementById("pvVisual").onclick = () => { SFX.tap(); speak(item.word); };
+      document.getElementById("pvSpeakBtn").onclick = () => speak(item.word, false);
+      document.getElementById("pvSlowBtn").onclick = () => speak(item.word, true);
+      document.getElementById("pvSentenceBtn").onclick = () => speak(item.sen, false);
+      document.getElementById("pvPrevBtn").onclick = () => { if (previewIdx > 0) { SFX.tap(); previewIdx--; renderPreviewCard(); } };
+      document.getElementById("pvNextBtn").onclick = () => {
+        SFX.tap();
+        if (previewIdx < sessionWords.length - 1) { previewIdx++; renderPreviewCard(); }
+        else startGame(sessionWords, sessionTitle);
+      };
+      setTimeout(() => speak(item.word, false), 180);
+    }
+
+    // =========================================================
+    // 8. Adaptive Active-Recall Game Engine
+    // =========================================================
+    let gameQueue = [];
+    let completedTasks = 0;
+    let totalAttempts = 0;
+    let firstTryCorrect = 0;
+    let currentTask = null;
+    let isLocked = false;
+    let roundWrongKeys = new Set();
+    let taskHadWrong = false;
+
+    const STAGE_LABELS = {
+      listen_pic: "🎧 听音寻宝（音→图）",
+      syllable: "🧩 拼读积木（主动回忆）",
+      sentence_fill: "📖 语境填空（句子里记）",
+      spell: "✏️ 听音拼写（强化拼读）"
+    };
+
+    function startGame(words, title) {
+      sessionWords = words;
+      sessionTitle = title;
+      roundWrongKeys = new Set();
+      gameQueue = [];
+      totalAttempts = 0;
+      firstTryCorrect = 0;
+      completedTasks = 0;
+
+      if (selectedMode === "smart") {
+        // Adaptive difficulty based on each word's current Memory Level!
+        // Stage A: New words (Lv 0) get listen_pic first; Review words (Lv >= 1) get sentence_fill for context recall!
+        shuffle(words).forEach(w => {
+          const lv = getWordRec(w.key).lv;
+          gameQueue.push({ word: w, type: lv === 0 ? "listen_pic" : "sentence_fill" });
+        });
+        // Stage B: Active recall — syllable builder for multi-syllable words, phonics spelling for short easy words
+        shuffle(words).forEach(w => {
+          const lv = getWordRec(w.key).lv;
+          const type = (w.easy && (w.word.length <= 4 || lv >= 2)) ? "spell" : "syllable";
+          gameQueue.push({ word: w, type });
+        });
+      } else {
+        shuffle(words).forEach(w => gameQueue.push({ word: w, type: selectedMode }));
+      }
+
+      showSection("view-game");
+      nextQuestion();
+    }
+
+    function getDistractors(target, count = 3) {
+      let pool = ALL_WORDS.filter(w => w.unitId === target.unitId && w.word !== target.word && w.zh !== target.zh);
+      if (pool.length < count) {
+        pool = pool.concat(ALL_WORDS.filter(w => w.word !== target.word && w.zh !== target.zh));
+      }
+      return shuffle(pool).slice(0, count);
+    }
+
+    function showFeedback(isGood, text) {
+      const bar = document.getElementById("feedbackBar");
+      bar.className = "feedback-bar show " + (isGood ? "good" : "try");
+      bar.innerHTML = text;
+    }
+
+    function hideFeedback() {
+      const bar = document.getElementById("feedbackBar");
+      bar.className = "feedback-bar";
+      bar.innerHTML = "";
+    }
+
+    function updateGameProgress() {
+      const total = completedTasks + gameQueue.length + (currentTask ? 1 : 0);
+      const pct = Math.min(100, Math.round((completedTasks / Math.max(1, total)) * 100));
+      document.getElementById("gameProgressFill").style.width = pct + "%";
+    }
+
+    function nextQuestion() {
+      isLocked = false;
+      taskHadWrong = false;
+      hideFeedback();
+
+      if (gameQueue.length === 0) {
+        currentTask = null;
+        document.getElementById("gameProgressFill").style.width = "100%";
+        finishGameRound();
+        return;
+      }
+
+      currentTask = gameQueue.shift();
+      const retryTag = currentTask.isRetry ? " · 错词再挑战" : "";
+      document.getElementById("gameStageBadge").textContent = STAGE_LABELS[currentTask.type] + retryTag;
+      updateGameProgress();
+
+      if (currentTask.type === "listen_pic") renderListenPic(currentTask.word);
+      else if (currentTask.type === "sentence_fill") renderSentenceFill(currentTask.word);
+      else if (currentTask.type === "syllable") renderSyllableTask(currentTask.word);
+      else if (currentTask.type === "spell") renderSpellTask(currentTask.word);
+    }
+
+    function handleCorrectAnswer(item, praiseText) {
+      isLocked = true;
+      SFX.correct();
+      totalAttempts++;
+      if (!taskHadWrong) firstTryCorrect++;
+      state.stars += 2;
+      completedTasks++;
+      saveState();
+      showFeedback(true, praiseText || `✨ 记住啦！<strong>${item.word}</strong>（${item.zh}）`);
+      setTimeout(() => nextQuestion(), 900);
+    }
+
+    function handleGentleWrong(item, hintText) {
+      SFX.gentleWrong();
+      totalAttempts++;
+      taskHadWrong = true;
+      roundWrongKeys.add(item.key);
+
+      // Record mistake count permanently for Easy-to-Forget diagnosis
+      const rec = getWordRec(item.key);
+      state.words[item.key] = Object.assign({}, rec, { wrong: (rec.wrong || 0) + 1, lastAt: Date.now() });
+      saveState();
+
+      // Must pass this word again 2 cards later before finishing!
+      const alreadyQueued = gameQueue.some(t => t.word.key === item.key && t.type === currentTask.type);
+      if (!alreadyQueued) {
+        const insertPos = Math.min(2, gameQueue.length);
+        gameQueue.splice(insertPos, 0, { word: item, type: currentTask.type, isRetry: true });
+      }
+      showFeedback(false, hintText || `🧚‍♀️ 没关系，听听慢速读音再试一次，稍后我们再巩固一遍！`);
+      speak(item.word, true);
+    }
+
+    // --- Task 1: Listen & Pick Picture (Direct Sound -> Concept, hide Chinese for concrete words!) ---
+    function renderListenPic(item) {
+      const box = document.getElementById("questionBox");
+      const options = shuffle([item, ...getDistractors(item, 3)]);
+
+      box.innerHTML = `
+        <h3 class="prompt-title">🎧 不看中文，听声音直接选出对应的画面！</h3>
+        <div class="audio-hero-row">
+          <button class="speak-big-btn" id="qSpeakBtn">🔊 播放读音</button>
+          <button class="speak-slow-btn" id="qSlowBtn">🐢 慢速再听</button>
+        </div>
+        <div class="options-grid-2x2" id="optGrid"></div>
+      `;
+      document.getElementById("qSpeakBtn").onclick = () => speak(item.word, false);
+      document.getElementById("qSlowBtn").onclick = () => speak(item.word, true);
+
+      const grid = document.getElementById("optGrid");
+      options.forEach(opt => {
+        const btn = document.createElement("div");
+        btn.className = "option-card";
+        // Only show Chinese hint for abstract words whose emoji alone is ambiguous
+        btn.innerHTML = `
+          <div class="option-emoji">${renderWordVisualHTML(opt, "option")}</div>
+          ${opt.showHint ? `<div class="option-sub">${opt.zh}</div>` : ""}
+        `;
+        btn.onclick = () => {
+          if (isLocked) return;
+          if (opt.word === item.word) {
+            btn.classList.add("correct");
+            btn.innerHTML += `<div style="font-family:var(--font-en);font-weight:800;color:var(--leaf-dark);">${opt.word} · ${opt.zh}</div>`;
+            handleCorrectAnswer(item);
+          } else {
+            btn.classList.add("wrong");
+            setTimeout(() => btn.classList.remove("wrong"), 420);
+            handleGentleWrong(item);
+          }
+        };
+        grid.appendChild(btn);
+      });
+      setTimeout(() => speak(item.word, false), 200);
+    }
+
+    // --- Task 2: Context Sentence Fill (Remember words inside real textbook sentences!) ---
+    function renderSentenceFill(item) {
+      const box = document.getElementById("questionBox");
+      const options = shuffle([item, ...getDistractors(item, 3)]);
+      const regex = new RegExp(`\\b${item.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?\\b`, "i");
+      const maskedSen = regex.test(item.sen)
+        ? item.sen.replace(regex, `<span style="display:inline-block;min-width:68px;border-bottom:3px solid var(--lavender);color:var(--lavender);padding:0 6px;">____</span>`)
+        : `${item.sen} (<span style="color:var(--lavender);">____</span>)`;
+
+      box.innerHTML = `
+        <h3 class="prompt-title">📖 把正确的魔法词放进句子里！</h3>
+        <div class="big-visual" style="width:88px;height:88px;font-size:46px;margin-bottom:10px;" id="qPicBtn">
+          ${renderWordVisualHTML(item, "option")}
+        </div>
+        <div class="sentence-box" id="qSenBtn" style="max-width:520px;margin:0 auto 14px;">
+          <div class="sentence-en" style="font-size:19px;">${maskedSen}</div>
+          <div class="sentence-zh">${item.senZh}（点句子可听完整朗读 🔊）</div>
+        </div>
+        <div class="options-grid-2x2" id="optGrid"></div>
+      `;
+      document.getElementById("qPicBtn").onclick = () => speak(item.word, false);
+      document.getElementById("qSenBtn").onclick = () => speak(item.sen, false);
+
+      const grid = document.getElementById("optGrid");
+      options.forEach(opt => {
+        const btn = document.createElement("div");
+        btn.className = "option-card";
+        btn.style.minHeight = "80px";
+        btn.innerHTML = `<div class="option-word">${opt.word}</div>`;
+        btn.onclick = () => {
+          if (isLocked) return;
+          if (opt.word === item.word) {
+            btn.classList.add("correct");
+            speak(item.sen, false);
+            handleCorrectAnswer(item, `🌟 句子里用得真准！<strong>${item.word}</strong>（${item.zh}）`);
+          } else {
+            btn.classList.add("wrong");
+            setTimeout(() => btn.classList.remove("wrong"), 420);
+            handleGentleWrong(item, `🧚‍♀️ 听一听完整句子里的发音再选哦～`);
+          }
+        };
+        grid.appendChild(btn);
+      });
+      setTimeout(() => speak(item.sen, false), 200);
+    }
+
+    // --- Task 3: Syllable / Phonics Block Builder ---
+    function renderSyllableTask(item) {
+      const box = document.getElementById("questionBox");
+      const chunks = item.syl.length >= 2 ? item.syl : item.word.split("");
+      const distractorPool = ["ba", "er", "in", "on", "te", "sh", "la", "mo", "pa", "ee", "oo", "ck", "a", "e", "i", "o"];
+      const distractors = shuffle(distractorPool.filter(d => !chunks.includes(d))).slice(0, 2);
+      const bankItems = shuffle(chunks.concat(distractors).map((text, id) => ({ id, text })));
+      let picked = [];
+
+      box.innerHTML = `
+        <h3 class="prompt-title">🧩 按读音把魔法积木拼成完整单词！</h3>
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;">
+          <div class="big-visual" style="width:76px;height:76px;font-size:40px;margin:0;" id="qPicBtn">${renderWordVisualHTML(item, "option")}</div>
+          <div style="text-align:left;">
+            <div style="font-size:19px;font-weight:800;">${item.zh}</div>
+            <div style="display:flex;gap:7px;margin-top:5px;">
+              <button class="btn btn-soft btn-sm" id="qSpeakBtn">🔊 听读音</button>
+              <button class="btn btn-soft btn-sm" id="qSlowBtn">🐢 慢速</button>
+            </div>
+          </div>
+        </div>
+        <div class="phonics-box" style="max-width:480px;margin:6px auto 10px;">💡 ${item.tip}</div>
+        <div class="answer-slots" id="answerSlots"></div>
+        <div class="tile-bank" id="tileBank"></div>
+        <div style="display:flex;justify-content:center;gap:10px;">
+          <button class="btn btn-soft btn-sm" id="clearTilesBtn">↩️ 重拼</button>
+          <button class="btn btn-primary" id="checkTilesBtn">✨ 施放拼读魔法</button>
+        </div>
+      `;
+
+      document.getElementById("qPicBtn").onclick = () => speak(item.word, false);
+      document.getElementById("qSpeakBtn").onclick = () => speak(item.word, false);
+      document.getElementById("qSlowBtn").onclick = () => speak(item.word, true);
+
+      function redraw() {
+        const slots = document.getElementById("answerSlots");
+        const bank = document.getElementById("tileBank");
+        slots.innerHTML = "";
+        bank.innerHTML = "";
+        if (picked.length === 0) {
+          slots.innerHTML = `<span style="color:#8BA592;font-size:14px;font-weight:700;">按读音顺序点下面紫色积木…</span>`;
+        } else {
+          picked.forEach((p, idx) => {
+            const tile = document.createElement("button");
+            tile.className = "slot-tile";
+            tile.textContent = p.text;
+            tile.onclick = () => { if (!isLocked) { SFX.tap(); picked.splice(idx, 1); redraw(); } };
+            slots.appendChild(tile);
+          });
+        }
+        const pickedIds = new Set(picked.map(p => p.id));
+        bankItems.forEach(b => {
+          const btn = document.createElement("button");
+          btn.className = "bank-tile" + (pickedIds.has(b.id) ? " used" : "");
+          btn.textContent = b.text;
+          btn.onclick = () => { if (!isLocked) { SFX.tap(); picked.push(b); redraw(); } };
+          bank.appendChild(btn);
+        });
+      }
+
+      document.getElementById("clearTilesBtn").onclick = () => { if (!isLocked) { SFX.tap(); picked = []; redraw(); } };
+      document.getElementById("checkTilesBtn").onclick = () => {
+        if (isLocked) return;
+        const assembled = picked.map(p => p.text).join("");
+        if (assembled === item.word) {
+          speak(item.word, false);
+          handleCorrectAnswer(item, `🌟 拼读成功！<strong>${item.word}</strong>`);
+        } else {
+          handleGentleWrong(item, `🧚‍♀️ 差一点点！再听听慢速读音，按音节顺序拼哦～`);
+          picked = [];
+          redraw();
+        }
+      };
+
+      redraw();
+      setTimeout(() => speak(item.word, false), 200);
+    }
+
+    // --- Task 4: Phonics Spelling Fill ---
+    function renderSpellTask(item) {
+      const box = document.getElementById("questionBox");
+      const letters = item.word.split("");
+      const blankIndices = new Set();
+      const vowels = new Set(["a", "e", "i", "o", "u"]);
+      letters.forEach((ch, idx) => {
+        if (vowels.has(ch.toLowerCase()) && blankIndices.size < 2) blankIndices.add(idx);
+      });
+      if (blankIndices.size < Math.min(2, letters.length)) {
+        for (let i = letters.length - 1; i >= 0 && blankIndices.size < 2; i--) {
+          if (/[a-zA-Z]/.test(letters[i])) blankIndices.add(i);
+        }
+      }
+      const sortedBlanks = Array.from(blankIndices).sort((a, b) => a - b);
+      const neededLetters = sortedBlanks.map(i => letters[i]);
+      const extraAlphabet = "aeioudmnrstlpbcfghk".split("").filter(c => !neededLetters.includes(c));
+      const distractors = shuffle(extraAlphabet).slice(0, 3);
+      const bankItems = shuffle(neededLetters.concat(distractors).map((ch, id) => ({ id, ch })));
+      let filled = new Array(sortedBlanks.length).fill(null);
+
+      box.innerHTML = `
+        <h3 class="prompt-title">✏️ 听音补全缺失的拼读字母！</h3>
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;">
+          <div class="big-visual" style="width:76px;height:76px;font-size:40px;margin:0;" id="qPicBtn">${renderWordVisualHTML(item, "option")}</div>
+          <div style="text-align:left;">
+            <div style="font-size:19px;font-weight:800;">${item.zh}</div>
+            <div style="display:flex;gap:7px;margin-top:5px;">
+              <button class="btn btn-soft btn-sm" id="qSpeakBtn">🔊 听读音</button>
+              <button class="btn btn-soft btn-sm" id="qSlowBtn">🐢 慢速</button>
+            </div>
+          </div>
+        </div>
+        <div class="phonics-box" style="max-width:480px;margin:6px auto 10px;">💡 ${item.tip}</div>
+        <div class="answer-slots" id="spellSlots"></div>
+        <div class="tile-bank" id="spellBank"></div>
+      `;
+
+      document.getElementById("qPicBtn").onclick = () => speak(item.word, false);
+      document.getElementById("qSpeakBtn").onclick = () => speak(item.word, false);
+      document.getElementById("qSlowBtn").onclick = () => speak(item.word, true);
+
+      function redraw() {
+        const slots = document.getElementById("spellSlots");
+        const bank = document.getElementById("spellBank");
+        slots.innerHTML = "";
+        bank.innerHTML = "";
+        let blankCursor = 0;
+        letters.forEach((ch, idx) => {
+          if (blankIndices.has(idx)) {
+            const bIdx = blankCursor++;
+            const val = filled[bIdx];
+            const el = document.createElement("div");
+            el.className = "slot-blank" + (val ? " filled" : "");
+            el.textContent = val ? val.ch : "?";
+            el.onclick = () => { if (!isLocked && val) { SFX.tap(); filled[bIdx] = null; redraw(); } };
+            slots.appendChild(el);
+          } else {
+            const el = document.createElement("div");
+            el.className = "slot-fixed";
+            el.textContent = ch;
+            slots.appendChild(el);
+          }
+        });
+
+        const usedIds = new Set(filled.filter(Boolean).map(x => x.id));
+        bankItems.forEach(b => {
+          const btn = document.createElement("button");
+          btn.className = "bank-tile" + (usedIds.has(b.id) ? " used" : "");
+          btn.textContent = b.ch;
+          btn.onclick = () => {
+            if (isLocked) return;
+            const nextEmpty = filled.findIndex(x => x === null);
+            if (nextEmpty === -1) return;
+            SFX.tap();
+            filled[nextEmpty] = b;
+            redraw();
+
+            if (filled.every(x => x !== null)) {
+              const userWord = letters.map((c, idx) => {
+                const pos = sortedBlanks.indexOf(idx);
+                return pos !== -1 ? filled[pos].ch : c;
+              }).join("");
+              if (userWord === item.word) {
+                speak(item.word, false);
+                handleCorrectAnswer(item, `🎉 拼写正确！<strong>${item.word}</strong>`);
+              } else {
+                handleGentleWrong(item, `🧚‍♀️ 字母位置不太对，听听读音再放一次～`);
+                setTimeout(() => { filled = new Array(sortedBlanks.length).fill(null); redraw(); }, 460);
+              }
+            }
+          };
+          bank.appendChild(btn);
+        });
+      }
+      redraw();
+      setTimeout(() => speak(item.word, false), 200);
+    }
+
+    // --- Round Complete: Update Spaced Repetition Levels & Permanently Save Score History ---
+    function finishGameRound() {
+      SFX.celebrate();
+      launchConfetti();
+      recordDailyStreak();
+
+      const accuracy = totalAttempts > 0 ? Math.round((firstTryCorrect / totalAttempts) * 100) : 100;
+      const score = Math.max(60, Math.min(100, accuracy));
+      let newLearned = 0;
+
+      sessionWords.forEach(w => {
+        const rec = getWordRec(w.key);
+        const hadErr = roundWrongKeys.has(w.key);
+        let nextLv = rec.lv;
+        if (rec.lv === 0) newLearned++;
+
+        if (!hadErr) {
+          // Level up up to Lv.4 (永生花)!
+          nextLv = Math.min(4, rec.lv + 1);
+        } else {
+          // Had error: ensure at least Lv.1 so it enters 12h review cycle, or step back 1 level if higher
+          nextLv = rec.lv <= 1 ? 1 : rec.lv - 1;
+        }
+        const hours = REVIEW_HOURS[nextLv] || 12;
+        state.words[w.key] = {
+          lv: nextLv,
+          nextReviewAt: Date.now() + hours * 3600000,
+          correct: (rec.correct || 0) + 1,
+          wrong: rec.wrong || 0,
+          lastAt: Date.now()
+        };
+      });
+
+      state.stars += 10;
+      // Append to permanent score history (keep latest 60 sessions)
+      state.history.unshift({
+        id: Date.now(),
+        dateStr: formatDateTime(Date.now()),
+        title: sessionTitle,
+        score,
+        accuracy,
+        wordCount: sessionWords.length,
+        wrongWords: Array.from(roundWrongKeys).map(k => WORD_MAP[k] ? WORD_MAP[k].word : "").filter(Boolean),
+        newLearned
+      });
+      if (state.history.length > 60) state.history = state.history.slice(0, 60);
+      saveState();
+
+      document.getElementById("celebTitle").textContent = score >= 90 ? "🌸 太棒啦！魔法花朵升级啦！" : "✨ 坚持通关，进步超大！";
+      document.getElementById("celebScoreBadge").textContent = `本轮得分：${score} 分（一次正确率 ${accuracy}%）`;
+      document.getElementById("celebDesc").innerHTML = `成绩已永久保存到<strong>「成长成绩单」</strong>！${
+        roundWrongKeys.size > 0
+          ? `<br/>刚才答错的 <strong>${roundWrongKeys.size}</strong> 个词已记入易忘红榜，下次优先帮你巩固～`
+          : `<br/>全对通关！这些花朵都升级了，抗遗忘能力更强啦！`
+      }`;
+
+      document.getElementById("celebBlooms").innerHTML = sessionWords.map(w => {
+        const lv = getWordRec(w.key).lv;
+        return `<span class="mini-chip lv${lv}" style="font-size:14px;padding:5px 11px;">${LEVEL_META[lv].icon} ${w.word} (Lv.${lv})</span>`;
+      }).join("");
+
+      document.getElementById("celebrationModal").classList.add("open");
+    }
+
+    // =========================================================
+    // 9. My Magic Garden View (5-Level Growth Visuals)
+    // =========================================================
+    function renderGardenView() {
+      const filterWrap = document.getElementById("gardenUnitFilter");
+      filterWrap.innerHTML = "";
+      const allBtn = document.createElement("button");
+      allBtn.className = "mode-chip" + (gardenFilterUnit === "all" ? " active" : "");
+      allBtn.textContent = "全部花园";
+      allBtn.onclick = () => { gardenFilterUnit = "all"; renderGardenView(); };
+      filterWrap.appendChild(allBtn);
+
+      UNITS.forEach(u => {
+        const b = document.createElement("button");
+        b.className = "mode-chip" + (gardenFilterUnit === u.id ? " active" : "");
+        b.textContent = `${u.flowerIcon} ${u.code}`;
+        b.onclick = () => { gardenFilterUnit = u.id; renderGardenView(); };
+        filterWrap.appendChild(b);
+      });
+
+      const list = gardenFilterUnit === "all" ? ALL_WORDS : ALL_WORDS.filter(w => w.unitId === gardenFilterUnit);
+      const grid = document.getElementById("gardenGrid");
+      grid.innerHTML = "";
+
+      list.forEach(w => {
+        const rec = getWordRec(w.key);
+        const thirsty = isWordThirsty(w.key);
+        const isBloomed = rec.lv >= 1;
+        const plot = document.createElement("div");
+        plot.className = "garden-plot " + (thirsty ? "thirsty" : (isBloomed ? "bloomed" : "locked"));
+        plot.innerHTML = `
+          ${isBloomed ? `<span class="plot-lv">${thirsty ? "💧" : LEVEL_META[rec.lv].icon} Lv.${rec.lv}</span>` : ""}
+          <span class="plot-icon">${isBloomed ? (w.colorHex ? renderWordVisualHTML(w, "small") : w.emoji) : "🌱"}</span>
+          <div class="plot-word">${isBloomed ? w.word : "???"}</div>
+          <div class="plot-zh">${isBloomed ? (thirsty ? "口渴啦·点我复习" : w.zh) : `${w.unitCode} 待解锁`}</div>
+        `;
+        if (w.colorHex && isBloomed) {
+          plot.querySelector(".plot-icon").style.display = "flex";
+          plot.querySelector(".plot-icon").style.justifyContent = "center";
+        }
+        plot.onclick = () => {
+          SFX.tap();
+          if (isBloomed) {
+            speak(w.word, false);
+            plot.style.transform = "scale(1.07)";
+            setTimeout(() => plot.style.transform = "", 180);
+          } else {
+            openUnitView(w.unitId);
+          }
+        };
+        grid.appendChild(plot);
+      });
+    }
+
+    // =========================================================
+    // 10. Permanent Growth Report & Score History View
+    // =========================================================
+    function renderReportView() {
+      const totalSessions = state.history.length;
+      const avgScore = totalSessions
+        ? Math.round(state.history.reduce((s, h) => s + h.score, 0) / totalSessions)
+        : 0;
+      const learnedCount = ALL_WORDS.filter(w => getWordRec(w.key).lv >= 1).length;
+      const permanentCount = ALL_WORDS.filter(w => getWordRec(w.key).lv >= 4).length;
+
+      document.getElementById("reportKpis").innerHTML = `
+        <div class="kpi-box"><div class="kpi-num">${state.streakDays} 天</div><div class="kpi-label">🔥 连续学习打卡</div></div>
+        <div class="kpi-box"><div class="kpi-num">${totalSessions} 次</div><div class="kpi-label">📝 累计完成闯关</div></div>
+        <div class="kpi-box"><div class="kpi-num">${totalSessions ? avgScore + " 分" : "--"}</div><div class="kpi-label">🎯 平均正确得分</div></div>
+        <div class="kpi-box"><div class="kpi-num">${learnedCount}/${ALL_WORDS.length}</div><div class="kpi-label">🌸 已学单词（永生花 ${permanentCount}）</div></div>
+      `;
+
+      // Level distribution
+      const counts = [0, 0, 0, 0, 0];
+      ALL_WORDS.forEach(w => counts[getWordRec(w.key).lv]++);
+      document.getElementById("reportLevels").innerHTML = LEVEL_META.map(m => `
+        <div class="lv-pill">
+          <div style="font-size:20px;">${m.icon}</div>
+          <div style="font-size:17px;font-weight:900;color:var(--ink-dark);">${counts[m.lv]} 词</div>
+          <div style="font-size:11.5px;color:var(--ink-muted);">Lv.${m.lv} ${m.name}</div>
+        </div>
+      `).join("");
+
+      // Hard words diagnosis
+      const hard = getHardWords();
+      const hardBtn = document.getElementById("reportHardWordsBtn");
+      const hardWrap = document.getElementById("hardWordsSection");
+      if (hard.length > 0) {
+        hardBtn.classList.remove("hidden");
+        hardBtn.onclick = () => {
+          SFX.tap();
+          selectedMode = "smart";
+          startSession(hard.slice(0, 5), "🎯 易忘词专项消灭", true);
+        };
+        hardWrap.innerHTML = `
+          <h3 style="margin:0 0 8px;font-size:15px;color:var(--coral-dark);">🔥 易忘词诊断（最需要帮孩子多看两眼的词）</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;">
+            ${hard.slice(0, 15).map(w => `
+              <span class="mini-chip thirsty" style="cursor:pointer;padding:6px 10px;" onclick="speak('${w.word.replace(/'/g, "\\'")}', false)">
+                🔊 ${w.word} (${w.zh}) · 错${getWordRec(w.key).wrong}次
+              </span>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        hardBtn.classList.add("hidden");
+        hardWrap.innerHTML = "";
+      }
+
+      // History list
+      const histEl = document.getElementById("reportHistory");
+      if (state.history.length === 0) {
+        histEl.innerHTML = `<div style="text-align:center;padding:28px;color:var(--ink-muted);background:#F8FBF7;border-radius:16px;">还没有练习记录哦～完成第一轮魔法闯关后，成绩会永久保存在这里！🌱</div>`;
+      } else {
+        histEl.innerHTML = state.history.slice(0, 30).map(h => `
+          <div class="history-item">
+            <div>
+              <div style="font-weight:800;font-size:15px;">${h.title}</div>
+              <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">
+                ${h.dateStr} · 练习 ${h.wordCount} 词${h.newLearned ? ` · 新点亮 ${h.newLearned} 词` : ""}
+                ${h.wrongWords && h.wrongWords.length ? `<br/><span style="color:var(--coral-dark);">需多巩固：${h.wrongWords.join(", ")}</span>` : ""}
+              </div>
+            </div>
+            <div class="score-badge">${h.score} 分</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    // =========================================================
+    // 11. Wordbook View
+    // =========================================================
+    function renderWordbookView() {
+      const uWrap = document.getElementById("wbUnitFilters");
+      uWrap.innerHTML = "";
+      const allBtn = document.createElement("button");
+      allBtn.className = "mode-chip" + (wbFilterUnit === "all" ? " active" : "");
+      allBtn.textContent = "全部单元";
+      allBtn.onclick = () => { wbFilterUnit = "all"; renderWordbookView(); };
+      uWrap.appendChild(allBtn);
+
+      UNITS.forEach(u => {
+        const b = document.createElement("button");
+        b.className = "mode-chip" + (wbFilterUnit === u.id ? " active" : "");
+        b.textContent = `${u.emoji} ${u.code}`;
+        b.onclick = () => { wbFilterUnit = u.id; renderWordbookView(); };
+        uWrap.appendChild(b);
+      });
+
+      document.querySelectorAll("#wbStatusFilters .mode-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.status === wbFilterStatus);
+        btn.onclick = () => { wbFilterStatus = btn.dataset.status; renderWordbookView(); };
+      });
+
+      let list = wbFilterUnit === "all" ? ALL_WORDS : ALL_WORDS.filter(w => w.unitId === wbFilterUnit);
+      if (wbFilterStatus === "thirsty") list = list.filter(w => isWordThirsty(w.key));
+      else if (wbFilterStatus === "hard") list = list.filter(w => getWordRec(w.key).wrong > 0);
+      else if (wbFilterStatus === "learned") list = list.filter(w => getWordRec(w.key).lv >= 1);
+      else if (wbFilterStatus === "unlearned") list = list.filter(w => getWordRec(w.key).lv === 0);
+
+      const grid = document.getElementById("wordbookGrid");
+      grid.innerHTML = "";
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--ink-muted);">这里暂时没有符合条件的单词哦 🌱</div>`;
+        return;
+      }
+
+      list.forEach(w => {
+        const rec = getWordRec(w.key);
+        const thirsty = isWordThirsty(w.key);
+        const card = document.createElement("div");
+        card.className = "wb-card";
+        card.innerHTML = `
+          <div class="wb-icon">${w.colorHex ? renderWordVisualHTML(w, "small") : w.emoji}</div>
+          <div class="wb-body">
+            <div><span class="wb-en">${w.word}</span><span class="wb-ipa">${w.ipa}</span></div>
+            <div class="wb-zh">${w.zh} · <span style="font-size:11.5px;color:#7C66C7;">${w.syl.join(" · ")}</span></div>
+          </div>
+          <div style="text-align:right;font-size:12px;font-weight:800;color:var(--ink-muted);">
+            <div style="font-size:18px;">${thirsty ? "💧" : LEVEL_META[rec.lv].icon}</div>
+            <div>Lv.${rec.lv}</div>
+          </div>
+        `;
+        card.onclick = () => { SFX.tap(); speak(w.word, false); };
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================
+    // 12. Events, Backup & Boot
+    // =========================================================
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.onclick = () => { SFX.tap(); switchTab(btn.dataset.tab); };
+    });
+
+    document.querySelectorAll("#view-unit .mode-chip").forEach(btn => {
+      btn.onclick = () => {
+        SFX.tap();
+        selectedMode = btn.dataset.mode;
+        document.querySelectorAll("#view-unit .mode-chip").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+      };
+    });
+
+    document.getElementById("backToUnitsBtn").onclick = () => { SFX.tap(); switchTab("learn"); };
+    document.getElementById("exitPreviewBtn").onclick = () => { SFX.tap(); openUnitView(selectedUnitId); };
+    document.getElementById("skipPreviewBtn").onclick = () => { SFX.tap(); startGame(sessionWords, sessionTitle); };
+    document.getElementById("exitGameBtn").onclick = () => {
+      SFX.tap();
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+      switchTab("learn");
+    };
+
+    document.getElementById("celebReportBtn").onclick = () => {
+      document.getElementById("celebrationModal").classList.remove("open");
+      switchTab("report");
+    };
+    document.getElementById("celebContinueBtn").onclick = () => {
+      document.getElementById("celebrationModal").classList.remove("open");
+      openUnitView(selectedUnitId);
+    };
+
+    // Settings & Cross-device Backup
+    const settingsModal = document.getElementById("settingsModal");
+    document.getElementById("openSettingsBtn").onclick = () => {
+      SFX.tap();
+      document.getElementById("settingAccent").value = state.settings.accent;
+      document.getElementById("settingRate").value = String(state.settings.rate);
+      document.getElementById("toggleSfxBtn").textContent = state.settings.sfx ? "已开启" : "已关闭";
+      settingsModal.classList.add("open");
+    };
+    document.getElementById("closeSettingsBtn").onclick = () => settingsModal.classList.remove("open");
+    settingsModal.onclick = (e) => { if (e.target === settingsModal) settingsModal.classList.remove("open"); };
+
+    document.getElementById("settingAccent").onchange = (e) => { state.settings.accent = e.target.value; saveState(); speak("Magic garden!", false); };
+    document.getElementById("settingRate").onchange = (e) => { state.settings.rate = Number(e.target.value); saveState(); speak("Hello friend!", false); };
+    document.getElementById("toggleSfxBtn").onclick = (e) => {
+      state.settings.sfx = !state.settings.sfx;
+      e.target.textContent = state.settings.sfx ? "已开启" : "已关闭";
+      saveState();
+      if (state.settings.sfx) SFX.correct();
+    };
+
+    document.getElementById("exportDataBtn").onclick = () => {
+      try {
+        const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => {
+            alert("✅ 成绩档案码已复制！把它发到微信里，在新设备点「粘贴恢复成绩」就能同步全部花朵和成绩单。");
+          }).catch(() => prompt("请全选复制下面的成绩档案码：", code));
+        } else {
+          prompt("请全选复制下面的成绩档案码：", code);
+        }
+      } catch (e) { alert("导出失败，请稍后再试。"); }
+    };
+
+    document.getElementById("importDataBtn").onclick = () => {
+      const code = prompt("请粘贴之前复制的「成绩档案码」：");
+      if (!code || !code.trim()) return;
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+        if (!parsed || typeof parsed !== "object" || !parsed.words) throw new Error("invalid");
+        state = Object.assign(cloneDefaultState(), parsed);
+        saveState();
+        settingsModal.classList.remove("open");
+        alert("🎉 成绩与花园恢复成功！");
+        switchTab("report");
+      } catch (e) {
+        alert("档案码格式不对，请确认完整复制后再粘贴哦。");
+      }
+    };
+
+    document.getElementById("resetProgressBtn").onclick = () => {
+      if (confirm("确定要清空所有花朵和历史成绩吗？（建议先复制备份档案码）")) {
+        state = cloneDefaultState();
+        saveState();
+        settingsModal.classList.remove("open");
+        switchTab("learn");
+      }
+    };
+
+    initMagicBackground();
+    switchTab("learn");
+  </script>
+</body>
+</html>
